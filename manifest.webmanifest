@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "LeaderPR - ระบบสารสนเทศสำหรับผู้บริหาร",
+  "short_name": "LeaderPR",
+  "description": "ระบบสารสนเทศสำหรับผู้บริหารงานวิชาการ",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#eef2ff",
+  "icons": [
+    {
+      "src": "./icons/leaderpr-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/leaderpr-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

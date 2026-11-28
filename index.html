@@ -5,6 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LeaderPR - ระบบสารสนเทศสำหรับผู้บริหาร</title>
+  <meta name="theme-color" content="#eef2ff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LeaderPR">
+  <meta name="leaderpr-build" content="2026112801">
+  <meta name="leaderpr-version" content="1.0.0">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/leaderpr-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/leaderpr-180.png">
+
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="./vendor/qrcode.min.js" onerror="this.onerror=null;this.src='../TeacherPR-desktop/vendor/qrcode.min.js';"></script>
@@ -4903,6 +4914,20 @@ body{
 <style>
 #ldDialog{padding:0;border:1px solid #cbd5e1;border-radius:18px;width:min(90vw,1000px);max-width:96vw;max-height:92dvh;background:#fff;color:#24354b;box-shadow:0 22px 80px #17255455;overflow:hidden;margin:auto}#ldDialog::backdrop{background:rgba(15,23,42,.45)}#ldDialog[open]{display:block}#ldDialog .lm-shell{max-height:90dvh}#ldDialog .lm-header h2{overflow-wrap:anywhere}#ldDialog .ld-summary{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 12px;font-size:14px;font-weight:600}#ldDialog .ld-table{width:100%;min-width:610px}#ldDialog .ld-table th{position:sticky;top:0;background:#eaf2fb;z-index:1}#ldDialog .ld-table td:nth-child(3),#ldDialog .ld-table td:nth-child(6){text-align:left;white-space:normal}#ldDialog .ld-table td:nth-child(4){font-weight:700;color:#1e40af}#ldDialog .ld-grade{font-weight:700;color:#be123c}#ldDialog [hidden]{display:none!important}@media(max-width:700px){#ldDialog{width:96vw;max-height:94dvh}#ldDialog .lm-shell{max-height:92dvh}}@media print{#ldDialog{display:none!important}}
 </style>
+<style id="lpwaStyles">
+.lpwa-install{border:1px solid #cbd5e1;background:#f8faff;color:#3730a3;border-radius:12px;padding:9px 12px;min-height:44px;font:inherit;cursor:pointer;width:100%;font-weight:500}
+.lpwa-info{margin-top:12px;display:grid;gap:8px}.lpwa-version{display:block;text-align:center;font-size:11px;color:#64748b}
+.lpwa-install[hidden],#lpwaUpdate[hidden],#lpwaOffline[hidden]{display:none!important}
+#lpwaUpdate,#lpwaOffline{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 24px));z-index:2400;background:#fff;border:1px solid #c7d2fe;border-radius:16px;padding:12px;box-shadow:0 6px 26px #17255433;color:#24354b;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+#lpwaUpdate:has(+ #lpwaOffline:not([hidden])){bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+#lpwaUpdate button,#lpwaHelp button{min-height:44px;padding:8px 14px;border:1px solid #c7d2fe;border-radius:10px;background:#eef2ff;color:#3730a3;font:inherit;cursor:pointer}
+#lpwaUpdate button:disabled{opacity:.5;cursor:wait}#lpwaUpdateText{flex:1;min-width:160px}
+#lpwaHelp{width:min(440px,calc(100vw - 28px));max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid #c7d2fe;border-radius:18px;padding:22px;color:#24354b;background:white;margin:auto}#lpwaHelp::backdrop{background:#0f172a80}#lpwaHelp h2{font-size:20px;margin:0 0 8px}#lpwaHelp p{font-size:14px;line-height:1.6;margin:8px 0}#lpwaHelp form{text-align:right;margin-top:16px}
+@media(max-width:900px){.leader-sidebar{height:100dvh!important;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))!important}.leader-main{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))!important}}
+@media(min-width:901px){body.leader-sidebar-collapsed .lpwa-install-label,body.leader-sidebar-collapsed .lpwa-version{display:none}}
+@media(display-mode:standalone){#lmDialog,#ldDialog{max-height:calc(100dvh - 24px)}#lmDialog .lm-shell,#ldDialog .lm-shell{max-height:calc(100dvh - 28px)}}
+@media print{.lpwa-info,.lpwa-version,.lpwa-install,#lpwaUpdate,#lpwaOffline,#lpwaHelp{display:none!important}}
+</style>
 </head>
 
 <body>
@@ -4984,6 +5009,7 @@ body{
           <button id="leaderLoginBtn" class="leader-login-submit" type="submit">↪ เข้าสู่ระบบ</button>
           <div id="leaderLoginStatus" class="leader-login-status info"></div>
           </form>
+<div class="lpwa-info"><button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button><span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.0</span></div>
         </section>
 
         <section class="leader-login-info">
@@ -5091,6 +5117,8 @@ body{
       </div>
 
       <div class="leader-sidebar-footer">
+<button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button>
+<span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.0</span>
         <button class="leader-logout" id="leaderLogoutBtn" type="button">
           <span>🚪</span>
           <span>ออกจากระบบ</span>
@@ -14103,6 +14131,82 @@ async function handleLeaderLogout(){
 
 })();
 
+</script>
+<div id="lpwaUpdate" hidden role="status"><span id="lpwaUpdateText" aria-live="polite"></span><button id="lpwaUpdateBtn" type="button">อัปเดตแอป</button><button id="lpwaLaterBtn" type="button">ภายหลัง</button></div>
+<div id="lpwaOffline" hidden role="status">ไม่มีอินเทอร์เน็ต · ข้อมูลบนหน้าจออาจไม่เป็นปัจจุบัน กรุณาเชื่อมต่อก่อนใช้งานต่อ</div>
+<dialog id="lpwaHelp" aria-labelledby="lpwaHelpTitle"><h2 id="lpwaHelpTitle">ติดตั้ง LeaderPR</h2><p id="lpwaHelpText"></p><p>แอปต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบและเรียกข้อมูลจริง</p><form method="dialog"><button type="submit">ปิด</button></form></dialog>
+<script id="lpwaController">
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const build=document.querySelector('meta[name="leaderpr-build"]').content;
+  const base=new URL('./',location.href);
+  const versionURL=new URL('version.json',base);
+  const installBtns=[...document.querySelectorAll('[data-lpwa-install]')];
+  let installPrompt=null, remote=null, dismissed=null, checking=false, updating=false, reg=null;
+  const standalone=()=>matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+  function showInstall(){installBtns.forEach(b=>b.hidden=standalone()||!window.isSecureContext);}
+  function showOffline(){$('lpwaOffline').hidden=navigator.onLine!==false;}
+  function help(){
+    const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    $('lpwaHelpText').textContent=ios?'เปิด LeaderPR ใน Safari แล้วแตะ แชร์ → เพิ่มไปยังหน้าจอโฮม (Add to Home Screen) → เพิ่ม หากมีตัวเลือก เปิดเป็นเว็บแอป ให้เปิดไว้':'เปิด LeaderPR ใน Chrome หรือ Edge แล้วเลือกเมนู ติดตั้งแอป / Add to Home screen หรือไอคอนติดตั้งบนแถบที่อยู่ หากไม่พบตัวเลือก ให้ตรวจสอบว่าเปิดผ่าน HTTPS และใช้เบราว์เซอร์ที่รองรับ';
+    if(!$('lpwaHelp').open){if(typeof $('lpwaHelp').showModal==='function')$('lpwaHelp').showModal();else alert($('lpwaHelpText').textContent);}
+  }
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;showInstall();});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;installBtns.forEach(b=>b.hidden=true);});
+  matchMedia('(display-mode: standalone)').addEventListener?.('change',showInstall);
+  installBtns.forEach(b=>b.addEventListener('click',async()=>{
+    if(standalone())return;
+    if(!installPrompt){help();return;}
+    const prompt=installPrompt;installPrompt=null;
+    try{await prompt.prompt();const choice=await prompt.userChoice;if(choice?.outcome==='accepted')installBtns.forEach(b=>b.hidden=true);else showInstall();}catch(e){help();}
+  }));
+  async function checkVersion(){
+    if(checking||updating||navigator.onLine===false||!window.isSecureContext)return;
+    checking=true;
+    try{
+      const res=await fetch(versionURL,{cache:'no-store',credentials:'same-origin'});
+      if(!res.ok)return;
+      const v=await res.json();
+      if(v.app!=='LeaderPR'||!/^\d{10}$/.test(String(v.build))||!/^\d+\.\d+\.\d+$/.test(String(v.version)))return;
+      if(String(v.build)===build){remote=null;$('lpwaUpdate').hidden=true;return;}
+      remote=v;
+      if(dismissed===String(v.build))return;
+      $('lpwaUpdateText').textContent='LeaderPR มีเวอร์ชันใหม่ '+v.version+' พร้อมอัปเดต';
+      $('lpwaUpdate').hidden=false;
+    }catch(e){/* Offline or deployment in progress: retry on resume. */}
+    finally{checking=false;}
+  }
+  $('lpwaLaterBtn').addEventListener('click',()=>{dismissed=String(remote?.build||'');$('lpwaUpdate').hidden=true;});
+  $('lpwaUpdateBtn').addEventListener('click',async()=>{
+    if(updating||!remote)return;
+    const target=String(remote.build);updating=true;$('lpwaUpdateBtn').disabled=true;$('lpwaUpdateText').textContent='กำลังตรวจสอบไฟล์เวอร์ชันใหม่…';
+    try{
+      const url=new URL('index.html',base);url.searchParams.set('lpwa_build',target);
+      const res=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+      if(!res.ok)throw new Error('index not ready');
+      const html=await res.text();
+      const doc=new DOMParser().parseFromString(html,'text/html');
+      if(doc.querySelector('meta[name="leaderpr-build"]')?.content!==target)throw new Error('deployment mismatch');
+      // Navigation is network-only; do not change token or storage.
+      if(reg)await reg.update().catch(()=>{});
+      location.replace(url.href);
+    }catch(e){$('lpwaUpdateText').textContent='ไฟล์รุ่นใหม่ยังไม่พร้อม กรุณาลองอีกครั้ง';}
+    finally{updating=false;$('lpwaUpdateBtn').disabled=false;}
+  });
+  if('serviceWorker' in navigator&&window.isSecureContext){
+    navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.pathname,updateViaCache:'none'}).then(r=>{reg=r;}).catch(()=>{});
+  }
+  // Remove only our version query after a successful load, preserving path and other params.
+  const current=new URL(location.href);
+  if(current.searchParams.get('lpwa_build')===build){current.searchParams.delete('lpwa_build');history.replaceState(history.state,'',current.href);}
+  showInstall();showOffline();checkVersion();
+  window.addEventListener('online',()=>{showOffline();checkVersion();});
+  window.addEventListener('offline',showOffline);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){showInstall();showOffline();checkVersion();if(reg)reg.update().catch(()=>{});}});
+  window.addEventListener('pageshow',()=>{showOffline();checkVersion();});
+  setInterval(()=>{if(document.visibilityState==='visible')checkVersion();},5*60*1000);
+})();
 </script>
 </body>
 </html>
