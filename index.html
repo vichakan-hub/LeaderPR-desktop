@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="LeaderPR">
-  <meta name="leaderpr-build" content="2026112801">
-  <meta name="leaderpr-version" content="1.0.0">
+  <meta name="leaderpr-build" content="2026120403">
+  <meta name="leaderpr-version" content="1.0.3">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/leaderpr-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/leaderpr-180.png">
@@ -4928,6 +4928,40 @@ body{
 @media(display-mode:standalone){#lmDialog,#ldDialog{max-height:calc(100dvh - 24px)}#lmDialog .lm-shell,#ldDialog .lm-shell{max-height:calc(100dvh - 28px)}}
 @media print{.lpwa-info,.lpwa-version,.lpwa-install,#lpwaUpdate,#lpwaOffline,#lpwaHelp{display:none!important}}
 </style>
+<style id="lrResolutionFlowStyles">
+/* LeaderPR 1.0.3: common resolution flow, separate from the summary metrics. */
+#lrOverviewResults .risk-kpi-card .risk-kpi-icon{
+ display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;
+ border-radius:12px;background:var(--lr-edge)!important;color:var(--lr-ink)!important;
+ font:800 19px/1 'Kanit',sans-serif;margin-bottom:8px;
+}
+#lrOverviewResults .risk-kpi-card:nth-child(1) .risk-kpi-icon,
+#lrOverviewResults .risk-kpi-card:nth-child(2) .risk-kpi-icon,
+#lrOverviewResults .risk-kpi-card:nth-child(7) .risk-kpi-icon{font-size:21px;width:36px;height:36px;justify-content:center;}
+.lr-flow-shell{container-type:inline-size;min-width:0;width:100%;}
+.lr-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;align-items:stretch;}
+.lr-flow-card{position:relative;min-width:0;min-height:124px;display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--flow-edge);border-radius:17px;background:var(--flow-bg);color:var(--flow-ink);}
+.lr-flow-outstanding{--flow-bg:#fff1f2;--flow-edge:#fecdd3;--flow-ink:#be123c;}
+.lr-flow-pending{--flow-bg:#fffbeb;--flow-edge:#fde68a;--flow-ink:#b45309;}
+.lr-flow-resolved,.lr-flow-rate{--flow-bg:#f0fdf4;--flow-edge:#bbf7d0;--flow-ink:#15803d;}
+.lr-flow-rate{--flow-edge:#86efac;}
+.lr-flow-label{font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;}
+.lr-flow-label span{font-size:16px;}
+.lr-flow-value{display:block;font:900 28px/1.15 'Sarabun',sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+.lr-flow-note{font-size:12px;color:#52667e;line-height:1.5;margin-top:auto;}
+.lr-flow-track{height:8px;border-radius:99px;background:#dce7e1;overflow:hidden;margin:4px 0 0;}
+.lr-flow-track span{display:block;height:100%;background:linear-gradient(90deg,#0f9d58,#22c55e);border-radius:99px;}
+.lr-flow-card:not(:last-child)::after{content:'→';position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);width:20px;text-align:center;font:700 21px/1 sans-serif;color:#64748b;pointer-events:none;}
+.lt-kpis>div:last-child,.lm-kpis>div:last-child{background:#fff7ed!important;border-color:#fed7aa!important;--lr-ink:#c2410c;}
+#lmKpis{grid-template-columns:repeat(3,minmax(0,1fr));}
+@container (max-width:680px){
+ .lr-flow-grid{grid-template-columns:minmax(0,1fr);gap:27px;}
+ .lr-flow-card{min-height:95px;padding:12px 14px;}
+ .lr-flow-card:not(:last-child)::after{content:'↓';left:50%;top:calc(100% + 3px);transform:translateX(-50%);}
+}
+@media(max-width:520px){#lmKpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.lr-flow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}.lr-flow-card:not(:last-child)::after{content:'→';left:100%;top:50%;transform:translateY(-50%);}.lr-flow-card{break-inside:avoid;}}
+</style>
 </head>
 
 <body>
@@ -4935,7 +4969,7 @@ body{
 <header class="lm-header"><div><h2 id="lmName">รายละเอียดครูผู้สอน</h2><p id="lmContext"></p></div><div class="lm-actions"><button id="lmBackBtn" class="btn-secondary" type="button" hidden>← ย้อนกลับ</button><button id="lmCloseBtn" class="btn-secondary" type="button" aria-label="ปิดรายละเอียด">✕ ปิด</button></div></header>
 <div class="lm-scroll"><div class="lm-filters"><label>ปีการศึกษา<select id="lmYear"></select></label><label>ภาคเรียน<select id="lmTerm"></select></label><button type="button" id="lmRefresh" class="btn-secondary">โหลดข้อมูลใหม่</button></div><p class="lr-note" id="lmFilterNote"></p>
 <p id="lmStatus" class="lr-status" role="status" aria-live="polite"></p><div id="lmResults" hidden>
-<div class="lr-view-kpis lm-kpis" id="lmKpis"></div><div class="lm-section"><h3>แนวโน้มผลการเรียนคงค้างรายเดือน — ภาพรวม</h3><div id="lmOverall"></div></div>
+<div class="lr-view-kpis lm-kpis" id="lmKpis"></div><div class="lr-flow-shell" id="lmFlow" aria-label="สถานะการแก้ไขผลการเรียน"><div class="lr-flow-grid"><div class="lr-flow-card lr-flow-outstanding"><div class="lr-flow-label"><span aria-hidden="true">🚨</span> คงค้าง</div><strong class="lr-flow-value" data-flow="outstanding">—</strong><div class="lr-flow-note">รวมรายการรออนุมัติ</div></div><div class="lr-flow-card lr-flow-pending"><div class="lr-flow-label"><span aria-hidden="true">⏳</span> รออนุมัติ</div><strong class="lr-flow-value" data-flow="pending">—</strong><div class="lr-flow-note">ส่วนหนึ่งของยอดคงค้าง</div></div><div class="lr-flow-card lr-flow-resolved"><div class="lr-flow-label"><span aria-hidden="true">✅</span> แก้สำเร็จ</div><strong class="lr-flow-value" data-flow="resolved">—</strong><div class="lr-flow-note">รายการที่แก้ไขสำเร็จแล้ว</div></div><div class="lr-flow-card lr-flow-rate"><div class="lr-flow-label"><span aria-hidden="true">📈</span> อัตราการแก้ไขสำเร็จ</div><strong class="lr-flow-value" data-flow="rate">—</strong><div class="lr-flow-track" aria-hidden="true"><span data-flow="bar" style="width:0%"></span></div><div class="lr-flow-note" data-flow="note">รอประมวลผลข้อมูล</div></div></div></div><div class="lm-section"><h3>แนวโน้มผลการเรียนคงค้างรายเดือน — ภาพรวม</h3><div id="lmOverall"></div></div>
 <div class="lm-section"><h3 id="lmTableTitle">รายวิชาที่สอน แยกปี–ภาคเรียน</h3><p class="lr-note" id="lmTableNote"></p><div class="lr-table-scroll"><table class="lr-detail-table lt-table lm-table"><thead id="lmHead"></thead><tbody id="lmBody"></tbody><tfoot id="lmFoot"></tfoot></table></div></div>
 <div class="lm-section"><h3 id="lmDetailTitle">แนวโน้มผลการเรียนคงค้างรายเดือน — รายวิชา</h3><label class="lm-subject-label"><span id="lmSelectLabel">รายวิชา / ปี–ภาคเรียน</span><select id="lmSubject"></select></label><div id="lmSubjectChart"></div></div>
 <p id="lmQuality" class="lr-note"></p><p class="lr-note">กราฟย้อนหลังคำนวณจากประวัติของรายการผลการเรียนที่อยู่ในขอบเขตปัจจุบัน ไม่ใช่ Snapshot ในอดีต · วันที่เริ่มนับเป็นวันที่พบในฐานข้อมูล ไม่ใช่วันประกาศผลอย่างเป็นทางการ · 0 ก่อนเริ่มพบรายการไม่ได้ยืนยันว่าไม่มีภาระในอดีต · เดือนล่าสุดแสดงยอด ณ เวลาที่โหลด</p></div></div></div></dialog>
@@ -5009,7 +5043,7 @@ body{
           <button id="leaderLoginBtn" class="leader-login-submit" type="submit">↪ เข้าสู่ระบบ</button>
           <div id="leaderLoginStatus" class="leader-login-status info"></div>
           </form>
-<div class="lpwa-info"><button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button><span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.0</span></div>
+<div class="lpwa-info"><button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button><span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.3</span></div>
         </section>
 
         <section class="leader-login-info">
@@ -5118,7 +5152,7 @@ body{
 
       <div class="leader-sidebar-footer">
 <button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button>
-<span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.0</span>
+<span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.3</span>
         <button class="leader-logout" id="leaderLogoutBtn" type="button">
           <span>🚪</span>
           <span>ออกจากระบบ</span>
@@ -5582,6 +5616,7 @@ body{
       <section class="risk-analytics-page" id="leaderRiskAnalyticsPage" hidden>
         <div class="risk-shell">
 <div id="lrOverviewEmpty" class="card lr-empty">เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง</div><div id="lrOverviewResults" class="risk-shell" hidden>
+<div id="lrThreeYearNote" class="card" hidden style="padding:10px 16px;color:#475569;font-size:13px;line-height:1.6">รวมผลการเรียนทุกปีในช่วงที่เลือกตามกติกาภาพรวมเดิม · นับนักเรียนไม่ซ้ำด้วย RPC เดิม · ชั้น/ห้องในกราฟอ้างอิงห้องที่มีผลการเรียนในแต่ละภาค ไม่ใช่ห้องปัจจุบัน · นักเรียนที่เปลี่ยนห้องอาจปรากฏในหลายห้อง · รายชื่อเร่งด่วนไม่แสดงชั้น/ห้องในโหมดรวม 3 ปี เพราะข้อมูลเดิมไม่ยืนยันห้องล่าสุด · ความเสี่ยงต่อเนื่องใช้ภาคเรียนอ้างอิงล่าสุด ไม่ใช่ยอดรวม 3 ปี</div>
 <div class="risk-kpi-grid">
 
   <article class="risk-kpi-card dark">
@@ -5635,95 +5670,7 @@ body{
 
 </div>
 
-<div class="risk-progress-row">
-
-  <div class="risk-progress-main">
-
-    <div class="risk-progress-top">
-      <b>อัตราการแก้ไขสำเร็จ</b>
-
-      <strong id="riskResolutionRate">
-        0.0%
-      </strong>
-    </div>
-
-    <div class="risk-progress-track">
-      <span
-        id="riskResolutionBar"
-        style="width:0%;"
-      ></span>
-    </div>
-
-    <div
-      class="risk-progress-note"
-      id="riskResolutionNote"
-    >
-      รอประมวลผลข้อมูล
-    </div>
-
-  </div>
-
-
-  <div class="risk-mini-stat">
-
-    <div class="k">
-      ✅ แก้ไขแล้ว
-    </div>
-
-    <div
-      class="v"
-      id="riskResolvedRecords"
-    >
-      0
-    </div>
-
-    <div class="s">
-      รายการที่มีผลสอบแก้ตัวแล้ว
-    </div>
-
-  </div>
-
-
-  <div class="risk-mini-stat">
-
-    <div class="k">
-      ⏳ รออนุมัติ
-    </div>
-
-    <div
-      class="v"
-      id="riskPendingRecords"
-    >
-      0
-    </div>
-
-    <div class="s">
-      รายการที่ส่งผลแก้ตัวและรออนุมัติ
-    </div>
-
-  </div>
-
-
-  <div class="risk-mini-stat">
-
-    <div class="k">
-      🚨 คงค้าง
-    </div>
-
-    <div
-      class="v"
-      id="riskUnresolvedRecords"
-    >
-      0
-    </div>
-
-    <div class="s">
-      รายการที่ยังไม่ได้ดำเนินการแก้ไข
-    </div>
-
-  </div>
-
-</div>
+<div class="lr-flow-shell" id="lrOverviewFlow" aria-label="สถานะการแก้ไขผลการเรียน"><div class="lr-flow-grid"><div class="lr-flow-card lr-flow-outstanding"><div class="lr-flow-label"><span aria-hidden="true">🚨</span> คงค้าง</div><strong class="lr-flow-value" data-flow="outstanding" id="riskUnresolvedRecords">—</strong><div class="lr-flow-note">รวมรายการรออนุมัติ</div></div><div class="lr-flow-card lr-flow-pending"><div class="lr-flow-label"><span aria-hidden="true">⏳</span> รออนุมัติ</div><strong class="lr-flow-value" data-flow="pending" id="riskPendingRecords">—</strong><div class="lr-flow-note">ส่วนหนึ่งของยอดคงค้าง</div></div><div class="lr-flow-card lr-flow-resolved"><div class="lr-flow-label"><span aria-hidden="true">✅</span> แก้สำเร็จ</div><strong class="lr-flow-value" data-flow="resolved" id="riskResolvedRecords">—</strong><div class="lr-flow-note">รายการที่แก้ไขสำเร็จแล้ว</div></div><div class="lr-flow-card lr-flow-rate"><div class="lr-flow-label"><span aria-hidden="true">📈</span> อัตราการแก้ไขสำเร็จ</div><strong class="lr-flow-value" data-flow="rate" id="riskResolutionRate">—</strong><div class="lr-flow-track" aria-hidden="true"><span data-flow="bar" id="riskResolutionBar" style="width:0%"></span></div><div class="lr-flow-note" data-flow="note" id="riskResolutionNote">รอประมวลผลข้อมูล</div></div></div></div>
 
           <div class="risk-chart-grid-2">
             <section class="risk-panel">
@@ -5731,7 +5678,7 @@ body{
               <div class="risk-chart-box"><canvas id="riskClassChart"></canvas></div>
             </section>
             <section class="risk-panel">
-              <div class="risk-panel-head"><div><h2>สถานะการแก้ไข</h2><p>สัดส่วนรายการผลการเรียน แก้ไขแล้ว / รออนุมัติ / คงค้าง</p></div><span class="risk-tag">Resolution</span></div>
+              <div class="risk-panel-head"><div><h2>สถานะการแก้ไข</h2><p>สัดส่วนรายการผลการเรียน แก้สำเร็จ / รออนุมัติ / ยังไม่แก้</p></div><span class="risk-tag">Resolution</span></div>
               <div class="risk-chart-box"><canvas id="riskResolutionChart"></canvas></div>
             </section>
           </div>
@@ -5931,7 +5878,7 @@ body{
     <div class="lr-own-grid"><label class="lr-own-field" for="lr_teachers_area">กลุ่มสาระการเรียนรู้<select id="lr_teachers_area"><option value="">ทุกกลุ่มสาระ</option></select></label><label class="lr-own-field" for="lr_teachers_entity">ครูผู้สอน<select id="lr_teachers_entity" disabled><option value="">ทุกครูผู้สอน</option></select></label><label class="lr-own-field" for="lr_teachers_year">ปีการศึกษา<select id="lr_teachers_year"><option value="">ทุกปีในช่วง 3 ปีล่าสุด</option></select></label><label class="lr-own-field" for="lr_teachers_term">ภาคเรียน<select id="lr_teachers_term"><option value="">ทุกภาคเรียน</option><option value="1">1</option><option value="2">2</option></select></label><label class="lr-own-field" for="lr_teachers_class">ระดับชั้น<select id="lr_teachers_class"><option value="">ทุกระดับชั้น</option></select></label><label class="lr-own-field" for="lr_teachers_room">ห้องเรียน<select id="lr_teachers_room"><option value="">ทุกห้อง</option></select></label><label class="lr-own-field" for="lr_teachers_type">ประเภทวิชา<select id="lr_teachers_type"><option value="">ทุกประเภท</option></select></label><label class="lr-own-field" for="lr_teachers_status">สถานะการแก้ไข<select id="lr_teachers_status"><option value="">ทุกสถานะ</option><option value="outstanding">ยังมีรายการคงค้าง</option><option value="resolved">มีรายการแก้สำเร็จ</option><option value="pending">รออนุมัติ</option><option value="unresolved">ยังไม่แก้</option></select></label><label class="lr-own-field" for="lr_teachers_sort">เรียงตาม<select id="lr_teachers_sort"><option value="outstanding">จำนวนรายการคงค้าง</option><option value="total">จำนวนรายการเสี่ยง</option><option value="rate">ร้อยละรายการเสี่ยง</option><option value="grade_0">จำนวน 0</option><option value="grade_r">จำนวน ร</option><option value="grade_ms">จำนวน มส</option><option value="grade_mp">จำนวน มผ</option></select></label><label class="lr-own-field" for="lr_teachers_order">ลำดับ<select id="lr_teachers_order"><option value="desc">มาก → น้อย</option><option value="asc">น้อย → มาก</option></select></label></div>
     <div class="lr-own-actions"><button class="btn-secondary" type="button" id="lrReload_teachers">โหลดตัวเลือก</button><button class="btn-secondary" type="button" id="lrReset_teachers">ล้างตัวกรอง</button><button class="btn-primary" type="button" id="lrRun_teachers" disabled>แสดงข้อมูล</button></div>
     <div id="lrViewStatus_teachers" class="lr-status" role="status" aria-live="polite">รอโหลดตัวเลือก</div>
-    <div id="lt_teachers_results" hidden><div class="lr-view-kpis lt-kpis"><div><span>ครูผู้สอน</span><strong id="lt_teachers_k_teacher_count">—</strong></div><div><span>รายวิชา</span><strong id="lt_teachers_k_subject_count">—</strong></div><div><span>ผลการเรียนทั้งหมด</span><strong id="lt_teachers_k_reported_records">—</strong></div><div><span>รายการเสี่ยง</span><strong id="lt_teachers_k_total_risk_records">—</strong></div><div><span>ร้อยละรายการเสี่ยง</span><strong id="lt_teachers_k_risk_rate">—</strong></div><div><span>แก้สำเร็จ</span><strong id="lt_teachers_k_resolved_records">—</strong></div><div><span>รออนุมัติ</span><strong id="lt_teachers_k_pending_records">—</strong></div><div><span>คงค้าง</span><strong id="lt_teachers_k_outstanding_records">—</strong></div></div><p id="lt_teachers_scope" class="lr-note"></p><p id="lt_teachers_matched" class="lr-note"></p><h3 id="lt_teachers_title" class="lt-title"></h3><div class="lr-table-scroll"><table class="lr-detail-table lt-table"><thead id="lt_teachers_head"></thead><tbody id="lt_teachers_body"></tbody></table></div><div class="ls-pagination"><span id="lt_teachers_page" aria-live="polite"></span><button type="button" class="btn-secondary" id="lt_teachers_prev">ก่อนหน้า</button><button type="button" class="btn-secondary" id="lt_teachers_next">ถัดไป</button></div></div><p class="lr-note">แสดงเฉพาะ 3 ปีการศึกษาล่าสุดตามข้อมูลจริง · รายการเก่ายังคงอยู่ในฐานข้อมูล · อัตรารายการเสี่ยงใช้จำนวนผลการเรียนที่รายงานแล้วเป็นตัวหาร</p>
+    <div id="lt_teachers_results" hidden><div class="lr-view-kpis lt-kpis"><div><span>ครูผู้สอน</span><strong id="lt_teachers_k_teacher_count">—</strong></div><div><span>รายวิชา</span><strong id="lt_teachers_k_subject_count">—</strong></div><div><span>ผลการเรียนทั้งหมด</span><strong id="lt_teachers_k_reported_records">—</strong></div><div><span>รายการเสี่ยง</span><strong id="lt_teachers_k_total_risk_records">—</strong></div></div><div class="lr-flow-shell" id="lt_teachers_flow" aria-label="สถานะการแก้ไขผลการเรียน"><div class="lr-flow-grid"><div class="lr-flow-card lr-flow-outstanding"><div class="lr-flow-label"><span aria-hidden="true">🚨</span> คงค้าง</div><strong class="lr-flow-value" data-flow="outstanding">—</strong><div class="lr-flow-note">รวมรายการรออนุมัติ</div></div><div class="lr-flow-card lr-flow-pending"><div class="lr-flow-label"><span aria-hidden="true">⏳</span> รออนุมัติ</div><strong class="lr-flow-value" data-flow="pending">—</strong><div class="lr-flow-note">ส่วนหนึ่งของยอดคงค้าง</div></div><div class="lr-flow-card lr-flow-resolved"><div class="lr-flow-label"><span aria-hidden="true">✅</span> แก้สำเร็จ</div><strong class="lr-flow-value" data-flow="resolved">—</strong><div class="lr-flow-note">รายการที่แก้ไขสำเร็จแล้ว</div></div><div class="lr-flow-card lr-flow-rate"><div class="lr-flow-label"><span aria-hidden="true">📈</span> อัตราการแก้ไขสำเร็จ</div><strong class="lr-flow-value" data-flow="rate">—</strong><div class="lr-flow-track" aria-hidden="true"><span data-flow="bar" style="width:0%"></span></div><div class="lr-flow-note" data-flow="note">รอประมวลผลข้อมูล</div></div></div></div><p id="lt_teachers_scope" class="lr-note"></p><p id="lt_teachers_matched" class="lr-note"></p><h3 id="lt_teachers_title" class="lt-title"></h3><div class="lr-table-scroll"><table class="lr-detail-table lt-table"><thead id="lt_teachers_head"></thead><tbody id="lt_teachers_body"></tbody></table></div><div class="ls-pagination"><span id="lt_teachers_page" aria-live="polite"></span><button type="button" class="btn-secondary" id="lt_teachers_prev">ก่อนหน้า</button><button type="button" class="btn-secondary" id="lt_teachers_next">ถัดไป</button></div></div><p class="lr-note">แสดงเฉพาะ 3 ปีการศึกษาล่าสุดตามข้อมูลจริง · รายการเก่ายังคงอยู่ในฐานข้อมูล · อัตรารายการเสี่ยงใช้จำนวนผลการเรียนที่รายงานแล้วเป็นตัวหาร</p>
   </section>
 </section>
 <section class="lr-detail-page" id="lrPage_subjects" hidden>
@@ -5940,7 +5887,7 @@ body{
     <div class="lr-own-grid"><label class="lr-own-field" for="lr_subjects_area">กลุ่มสาระการเรียนรู้<select id="lr_subjects_area"><option value="">ทุกกลุ่มสาระ</option></select></label><label class="lr-own-field" for="lr_subjects_entity">รายวิชา<select id="lr_subjects_entity" disabled><option value="">ทุกรายวิชา</option></select></label><label class="lr-own-field" for="lr_subjects_year">ปีการศึกษา<select id="lr_subjects_year"><option value="">ทุกปีในช่วง 3 ปีล่าสุด</option></select></label><label class="lr-own-field" for="lr_subjects_term">ภาคเรียน<select id="lr_subjects_term"><option value="">ทุกภาคเรียน</option><option value="1">1</option><option value="2">2</option></select></label><label class="lr-own-field" for="lr_subjects_class">ระดับชั้น<select id="lr_subjects_class"><option value="">ทุกระดับชั้น</option></select></label><label class="lr-own-field" for="lr_subjects_room">ห้องเรียน<select id="lr_subjects_room"><option value="">ทุกห้อง</option></select></label><label class="lr-own-field" for="lr_subjects_type">ประเภทวิชา<select id="lr_subjects_type"><option value="">ทุกประเภท</option></select></label><label class="lr-own-field" for="lr_subjects_status">สถานะการแก้ไข<select id="lr_subjects_status"><option value="">ทุกสถานะ</option><option value="outstanding">ยังมีรายการคงค้าง</option><option value="resolved">มีรายการแก้สำเร็จ</option><option value="pending">รออนุมัติ</option><option value="unresolved">ยังไม่แก้</option></select></label><label class="lr-own-field" for="lr_subjects_sort">เรียงตาม<select id="lr_subjects_sort"><option value="outstanding">จำนวนรายการคงค้าง</option><option value="total">จำนวนรายการเสี่ยง</option><option value="rate">ร้อยละรายการเสี่ยง</option><option value="grade_0">จำนวน 0</option><option value="grade_r">จำนวน ร</option><option value="grade_ms">จำนวน มส</option><option value="grade_mp">จำนวน มผ</option></select></label><label class="lr-own-field" for="lr_subjects_order">ลำดับ<select id="lr_subjects_order"><option value="desc">มาก → น้อย</option><option value="asc">น้อย → มาก</option></select></label></div>
     <div class="lr-own-actions"><button class="btn-secondary" type="button" id="lrReload_subjects">โหลดตัวเลือก</button><button class="btn-secondary" type="button" id="lrReset_subjects">ล้างตัวกรอง</button><button class="btn-primary" type="button" id="lrRun_subjects" disabled>แสดงข้อมูล</button></div>
     <div id="lrViewStatus_subjects" class="lr-status" role="status" aria-live="polite">รอโหลดตัวเลือก</div>
-    <div id="lt_subjects_results" hidden><div class="lr-view-kpis lt-kpis"><div><span>ครูผู้สอน</span><strong id="lt_subjects_k_teacher_count">—</strong></div><div><span>รายวิชา</span><strong id="lt_subjects_k_subject_count">—</strong></div><div><span>ผลการเรียนทั้งหมด</span><strong id="lt_subjects_k_reported_records">—</strong></div><div><span>รายการเสี่ยง</span><strong id="lt_subjects_k_total_risk_records">—</strong></div><div><span>ร้อยละรายการเสี่ยง</span><strong id="lt_subjects_k_risk_rate">—</strong></div><div><span>แก้สำเร็จ</span><strong id="lt_subjects_k_resolved_records">—</strong></div><div><span>รออนุมัติ</span><strong id="lt_subjects_k_pending_records">—</strong></div><div><span>คงค้าง</span><strong id="lt_subjects_k_outstanding_records">—</strong></div></div><p id="lt_subjects_scope" class="lr-note"></p><p id="lt_subjects_matched" class="lr-note"></p><h3 id="lt_subjects_title" class="lt-title"></h3><div class="lr-table-scroll"><table class="lr-detail-table lt-table"><thead id="lt_subjects_head"></thead><tbody id="lt_subjects_body"></tbody></table></div><div class="ls-pagination"><span id="lt_subjects_page" aria-live="polite"></span><button type="button" class="btn-secondary" id="lt_subjects_prev">ก่อนหน้า</button><button type="button" class="btn-secondary" id="lt_subjects_next">ถัดไป</button></div></div><p class="lr-note">แสดงเฉพาะ 3 ปีการศึกษาล่าสุดตามข้อมูลจริง · รายการเก่ายังคงอยู่ในฐานข้อมูล · อัตรารายการเสี่ยงใช้จำนวนผลการเรียนที่รายงานแล้วเป็นตัวหาร</p>
+    <div id="lt_subjects_results" hidden><div class="lr-view-kpis lt-kpis"><div><span>ครูผู้สอน</span><strong id="lt_subjects_k_teacher_count">—</strong></div><div><span>รายวิชา</span><strong id="lt_subjects_k_subject_count">—</strong></div><div><span>ผลการเรียนทั้งหมด</span><strong id="lt_subjects_k_reported_records">—</strong></div><div><span>รายการเสี่ยง</span><strong id="lt_subjects_k_total_risk_records">—</strong></div></div><div class="lr-flow-shell" id="lt_subjects_flow" aria-label="สถานะการแก้ไขผลการเรียน"><div class="lr-flow-grid"><div class="lr-flow-card lr-flow-outstanding"><div class="lr-flow-label"><span aria-hidden="true">🚨</span> คงค้าง</div><strong class="lr-flow-value" data-flow="outstanding">—</strong><div class="lr-flow-note">รวมรายการรออนุมัติ</div></div><div class="lr-flow-card lr-flow-pending"><div class="lr-flow-label"><span aria-hidden="true">⏳</span> รออนุมัติ</div><strong class="lr-flow-value" data-flow="pending">—</strong><div class="lr-flow-note">ส่วนหนึ่งของยอดคงค้าง</div></div><div class="lr-flow-card lr-flow-resolved"><div class="lr-flow-label"><span aria-hidden="true">✅</span> แก้สำเร็จ</div><strong class="lr-flow-value" data-flow="resolved">—</strong><div class="lr-flow-note">รายการที่แก้ไขสำเร็จแล้ว</div></div><div class="lr-flow-card lr-flow-rate"><div class="lr-flow-label"><span aria-hidden="true">📈</span> อัตราการแก้ไขสำเร็จ</div><strong class="lr-flow-value" data-flow="rate">—</strong><div class="lr-flow-track" aria-hidden="true"><span data-flow="bar" style="width:0%"></span></div><div class="lr-flow-note" data-flow="note">รอประมวลผลข้อมูล</div></div></div></div><p id="lt_subjects_scope" class="lr-note"></p><p id="lt_subjects_matched" class="lr-note"></p><h3 id="lt_subjects_title" class="lt-title"></h3><div class="lr-table-scroll"><table class="lr-detail-table lt-table"><thead id="lt_subjects_head"></thead><tbody id="lt_subjects_body"></tbody></table></div><div class="ls-pagination"><span id="lt_subjects_page" aria-live="polite"></span><button type="button" class="btn-secondary" id="lt_subjects_prev">ก่อนหน้า</button><button type="button" class="btn-secondary" id="lt_subjects_next">ถัดไป</button></div></div><p class="lr-note">แสดงเฉพาะ 3 ปีการศึกษาล่าสุดตามข้อมูลจริง · รายการเก่ายังคงอยู่ในฐานข้อมูล · อัตรารายการเสี่ยงใช้จำนวนผลการเรียนที่รายงานแล้วเป็นตัวหาร</p>
   </section>
 </section>
 <div id="pageQrGenerator" hidden>
@@ -9650,7 +9597,7 @@ datasets:[
 
     const resolutionChart = new Chart(document.getElementById('riskResolutionChart'), {
       type:'doughnut',
-      data:{labels:['แก้ไขแล้ว','คงค้าง'],datasets:[{data:[],backgroundColor:['#22c55e','#ef4444'],borderColor:'#ffffff',borderWidth:4}]},
+      data:{labels:['แก้สำเร็จ','ยังไม่แก้'],datasets:[{data:[],backgroundColor:['#22c55e','#ef4444'],borderColor:'#ffffff',borderWidth:4}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,font:baseFont}},tooltip:{callbacks:{label:(c)=>`${c.label}: ${c.raw} คน`}}}}
     });
 
@@ -10092,6 +10039,7 @@ const trendChart =
 let leaderRiskFilterOptionsLoaded = false;
 
 let leaderRiskFilterOptions = {
+  referenceYear: null,
   years: [],
   terms: [],
   classLevels: [],
@@ -10285,6 +10233,15 @@ function renderLeaderRiskRoomOptions(){
 }
 
 
+const lrThreeYearValue='last3';
+function lrThreeYearRange(){
+  const y=leaderRiskFilterOptions.referenceYear;
+  return Number.isSafeInteger(y)&&y>=2502&&y<=2700?[y-2,y-1,y]:[];
+}
+function lrYearLabel(years){
+  if(years.length===3) return `รวม 3 ปีล่าสุด (${years.join('–').replace(/^(\d+)–\d+–(\d+)$/, '$1–$2')})`;
+  return years.length?`ปี ${years.join(', ')}`:'ทุกปีการศึกษา';
+}
 function updateLeaderRiskFilterSummary(){
 
   const year =
@@ -10330,9 +10287,9 @@ function updateLeaderRiskFilterSummary(){
 
 
   const values = [
-    year
-      ? `ปี ${year}`
-      : 'ทุกปีการศึกษา',
+    year===lrThreeYearValue
+      ? lrYearLabel(lrThreeYearRange())
+      : (year ? `ปี ${year}` : 'ทุกปีการศึกษา'),
 
     term
       ? `ภาคเรียน ${term}`
@@ -10365,12 +10322,11 @@ function updateLeaderRiskFilterSummary(){
 
 function buildLeaderRiskPayload(){
 
-  const year =
-    Number(
-      document
-        .getElementById('riskYear')
-        ?.value || ''
-    );
+  const rawYear=String(document.getElementById('riskYear')?.value||'');
+  const year=Number(rawYear);
+  const years=rawYear===lrThreeYearValue?lrThreeYearRange():
+    (Number.isSafeInteger(year)&&year>=2500&&year<=2700?[year]:[]);
+  if(!years.length)throw Error('RISK_YEAR_UNAVAILABLE');
 
   const term =
     Number(
@@ -10410,15 +10366,12 @@ function buildLeaderRiskPayload(){
 
   return {
 
-    academic_years:
-      Number.isFinite(year) && year > 0
-        ? [year]
-        : [],
+    academic_years: years,
 
     terms:
-      Number.isFinite(term) && term > 0
+      [1,2].includes(term)
         ? [term]
-        : [],
+        : (rawYear===lrThreeYearValue?[1,2]:[]),
 
     class_levels:
       classLevel
@@ -10600,9 +10553,9 @@ const resolutionChart =
 if(resolutionChart){
 
   resolutionChart.data.labels = [
-    'แก้ไขแล้ว',
+    'แก้สำเร็จ',
     'รออนุมัติ',
-    'คงค้าง'
+    'ยังไม่แก้'
   ];
 
 
@@ -10650,102 +10603,13 @@ if(resolutionChart){
 
 }
 
-const resolutionRate =
-  totalRecords > 0
-    ? (
-        resolvedRecords /
-        totalRecords
-      ) * 100
-    : 0;
-
-
-const rateNode =
-  document.getElementById(
-    'riskResolutionRate'
-  );
-
-if(rateNode){
-  rateNode.textContent =
-    `${resolutionRate.toFixed(2)}%`;
-}
-
-
-const barNode =
-  document.getElementById(
-    'riskResolutionBar'
-  );
-
-if(barNode){
-
-  barNode.style.width =
-    `${
-      Math.max(
-        0,
-        Math.min(
-          resolutionRate,
-          100
-        )
-      )
-    }%`;
-
-}
-
-
-const resolvedNode =
-  document.getElementById(
-    'riskResolvedRecords'
-  );
-
-if(resolvedNode){
-  resolvedNode.textContent =
-    resolvedRecords
-      .toLocaleString('th-TH');
-}
-
-
-const pendingNode =
-  document.getElementById(
-    'riskPendingRecords'
-  );
-
-if(pendingNode){
-  pendingNode.textContent =
-    pendingRecords
-      .toLocaleString('th-TH');
-}
-
-
-const unresolvedNode =
-  document.getElementById(
-    'riskUnresolvedRecords'
-  );
-
-if(unresolvedNode){
-  unresolvedNode.textContent =
-    unresolvedRecords
-      .toLocaleString('th-TH');
-}
-
-
-const noteNode =
-  document.getElementById(
-    'riskResolutionNote'
-  );
-
-if(noteNode){
-
-  noteNode.textContent =
-    `ทั้งหมด ${
-      totalRecords.toLocaleString('th-TH')
-    } รายการ · แก้ไขแล้ว ${
-      resolvedRecords.toLocaleString('th-TH')
-    } · รออนุมัติ ${
-      pendingRecords.toLocaleString('th-TH')
-    } · คงค้าง ${
-      unresolvedRecords.toLocaleString('th-TH')
-    }`;
-
-}
+lrRenderResolutionFlow(document.getElementById('lrOverviewFlow'), {
+  total_risk_records: totalRecords,
+  resolved_records: resolvedRecords,
+  pending_records: pendingRecords,
+  unresolved_records: unresolvedRecords,
+  outstanding_records: pendingRecords + unresolvedRecords
+});
 
 }
 
@@ -11954,7 +11818,7 @@ async function loadLeaderRiskUrgentStudents(){
           </td>
 
           <td>
-            ${escapeHtmlText(roomLabel)}
+            ${payload.academic_years.length===3?'—':escapeHtmlText(roomLabel)}
           </td>
 
           <td>
@@ -12030,8 +11894,8 @@ async function loadLeaderRiskTrend(){
   const trendPayload = {
     ...currentPayload,
 
-    academic_years: [],
-    terms: []
+    academic_years: currentPayload.academic_years.length===3?currentPayload.academic_years:[],
+    terms: currentPayload.academic_years.length===3?currentPayload.terms:[]
   };
 
 
@@ -12306,11 +12170,18 @@ async function loadLeaderRiskFilterOptions(){
     }
 
 
-    const res =
-      data || {};
-
+    const res = data || {};
+    // Reuse the existing teaching V3 options cache for the latest reported year.
+    // A failure only disables the new option, not the existing single-year mode.
+    let referenceYear=null;
+    try{
+      const ref=await ltOptions(ltEmptyScope,token);
+      if(ref?.status==='ok'&&Number.isSafeInteger(ref.reference_year)&&ref.reference_year>=2502&&ref.reference_year<=2700&&ref.minimum_year===ref.reference_year-2)referenceYear=ref.reference_year;
+    }catch(e){console.warn('Leader overview 3-year reference:',e?.code||'UNAVAILABLE');}
+    if(!leaderRepeatedSessionValid(token))throw Error('Session changed');
 
     leaderRiskFilterOptions = {
+      referenceYear,
 
       years:
         Array.isArray(res.years)
@@ -12368,8 +12239,8 @@ async function loadLeaderRiskFilterOptions(){
 
     setRiskSelectOptions(
       'riskYear',
-      leaderRiskFilterOptions
-        .years,
+      [ ...(lrThreeYearRange().length===3?[{value:lrThreeYearValue,label:lrYearLabel(lrThreeYearRange())}]:[]),
+        ...leaderRiskFilterOptions.years ],
       {
         selectedValue:
           latestYear
@@ -12460,10 +12331,11 @@ async function loadLeaderRiskFilterOptions(){
     renderLeaderRiskRoomOptions();
 
 
-    leaderRiskFilterOptionsLoaded =
-      true;
-
-
+    if(!lrThreeYearRange().length){
+      const opt=document.createElement('option');opt.value=lrThreeYearValue;opt.textContent='รวม 3 ปีล่าสุด (ยังไม่พร้อม)';opt.disabled=true;
+      document.getElementById('riskYear').appendChild(opt);
+    }
+    leaderRiskFilterOptionsLoaded = true;
     updateLeaderRiskFilterSummary();
 
 
@@ -12506,6 +12378,11 @@ document
     }
   );
 
+
+// Selecting the new mode defaults to both terms. Subsequent term changes remain independent.
+document.getElementById('riskYear')?.addEventListener('change',()=>{
+  if(document.getElementById('riskYear').value===lrThreeYearValue){document.getElementById('riskTerm').value='';updateLeaderRiskFilterSummary();}
+});
 
 // Filter อื่น ๆ เปลี่ยน → อัปเดตข้อความสรุป
 [
@@ -12552,10 +12429,10 @@ const lrRiskPages = new Set(['risk-analytics','risk-students','risk-teachers','r
 const lrFilterIds=['riskYear','riskTerm','riskClass','riskRoom','riskLearningArea','riskSubjectType'];
 const lrRiskState={page:'dashboard',filters:null,cache:{},summary:null,urgent:null,overviewReady:false,busy:false,generation:0,optionsPromise:null,expiryTimer:null};
 function lrStatus(text,kind='') {const node=lrNode('riskLiveStatusText');node.textContent=text;node.className='lr-status'+(kind?' lr-'+kind:'');}
-function lrScope(f){return f?`ปี ${f.academic_years.join(', ')||'ทั้งหมด'} · ภาคเรียน ${f.terms.join(', ')||'ทั้งหมด'} · ${f.class_levels.join(', ')||'ทุกระดับชั้น'} · ${f.rooms.join(', ')||'ทุกห้อง'} · ${f.learning_areas.join(', ')||'ทุกกลุ่มสาระ'} · ${f.subject_types.join(', ')||'ทุกประเภท'}`:'ยังไม่ได้ประมวลผล';}
-function lrSetFilterControls(f){if(!f)return;const keys=['academic_years','terms','class_levels','rooms','learning_areas','subject_types'];lrFilterIds.forEach((id,i)=>{if(i===3)renderLeaderRiskRoomOptions();const n=lrNode(id);if(n)n.value=String(f[keys[i]]?.[0]??'');});updateLeaderRiskFilterSummary();}
+function lrScope(f){return f?`${lrYearLabel(f.academic_years)} · ภาคเรียน ${f.terms.length===2?'ทั้งหมด':f.terms.join(', ')||'ทั้งหมด'} · ${f.class_levels.join(', ')||'ทุกระดับชั้น'} · ${f.rooms.join(', ')||'ทุกห้อง'} · ${f.learning_areas.join(', ')||'ทุกกลุ่มสาระ'} · ${f.subject_types.join(', ')||'ทุกประเภท'}`:'ยังไม่ได้ประมวลผล';}
+function lrSetFilterControls(f){if(!f)return;const keys=['academic_years','terms','class_levels','rooms','learning_areas','subject_types'];lrFilterIds.forEach((id,i)=>{if(i===3)renderLeaderRiskRoomOptions();const n=lrNode(id);if(n)n.value=i===0&&f.academic_years.length===3?lrThreeYearValue:i===1&&f.terms.length===2?'':String(f[keys[i]]?.[0]??'');});updateLeaderRiskFilterSummary();}
 function lrSetBusy(b){lrRiskState.busy=b;['lrRiskFilterOpen','lrProcessCurrent','riskProcessBtn',...lrFilterIds].forEach(id=>{const n=lrNode(id);if(n)n.disabled=b;});}
-function lrHideOverview(){lrRiskState.overviewReady=false;lrRiskState.summary=null;lrRiskState.urgent=null;lrNode('lrOverviewResults').hidden=true;lrNode('lrOverviewEmpty').hidden=false;lrText('lrOverviewEmpty','เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง');resetLeaderRepeated();destroyLeaderRiskMockCharts();['riskUrgentStudentsBody','riskRoomHeatmap'].forEach(id=>lrNode(id)?.replaceChildren());['riskKpiStudents','riskKpiRecords','riskKpiGrade0','riskKpiGradeR','riskKpiGradeMs','riskKpiGradeMp','riskKpi3Plus','riskResolutionRate','riskResolvedRecords','riskPendingRecords','riskUnresolvedRecords'].forEach(id=>lrText(id,'—'));lrNode('riskResolutionBar').style.width='0%';lrText('lrRealInsights','รอข้อมูลสรุปจากการประมวลผล');}
+function lrHideOverview(){lrRiskState.overviewReady=false;lrRiskState.summary=null;lrRiskState.urgent=null;lrNode('lrOverviewResults').hidden=true;lrNode('lrOverviewEmpty').hidden=false;lrText('lrOverviewEmpty','เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง');resetLeaderRepeated();destroyLeaderRiskMockCharts();['riskUrgentStudentsBody','riskRoomHeatmap'].forEach(id=>lrNode(id)?.replaceChildren());['riskKpiStudents','riskKpiRecords','riskKpiGrade0','riskKpiGradeR','riskKpiGradeMs','riskKpiGradeMp','riskKpi3Plus','riskResolutionRate','riskResolvedRecords','riskPendingRecords','riskUnresolvedRecords'].forEach(id=>lrText(id,'—'));lrResetResolutionFlow(lrNode('lrOverviewFlow'));lrText('lrRealInsights','รอข้อมูลสรุปจากการประมวลผล');}
 function lrClearResults(){lrRiskState.cache={};lrHideOverview();}
 function lrResetRiskSession(){lrRiskState.generation++;clearTimeout(lrRiskState.expiryTimer);lrRiskState.expiryTimer=null;lrRiskState.filters=null;lrRiskState.optionsPromise=null;leaderRiskFilterOptionsLoaded=false;lrCloseRiskFilters(false);lrClearResults();lrResetOwnFilters();qrgenClearAll();lrText('lrAppliedFilterText','ยังไม่ได้ประมวลผล');lrSetBusy(false);}
 function lrWatchRiskSession(token){clearTimeout(lrRiskState.expiryTimer);if(!leaderSessionExpiresAt)return;const gen=lrRiskState.generation;const check=()=>{if(gen!==lrRiskState.generation)return;if(!leaderRepeatedSessionValid(token)){lrResetRiskSession();lrStatus('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่','error');return;}lrRiskState.expiryTimer=setTimeout(check,Math.max(1,Math.min(Date.parse(leaderSessionExpiresAt)-Date.now(),2147483647)));};check();}
@@ -12578,7 +12455,7 @@ async function lrProcessRisk(fromDialog=false){
   const repeatGen=leaderRepeatedState.generation;lrNode('lrOverviewEmpty').textContent='กำลังประมวลผลภาพรวม…';initLeaderRiskMockCharts();
   for(const load of [loadLeaderRiskKpis,loadLeaderRiskClassRoomChart,loadLeaderRiskHeatmap,loadLeaderRiskTopSubjects,loadLeaderRiskLearningAreas,loadLeaderRiskUrgentStudents,loadLeaderRiskTrend]){if(!current())return;await load();}
   if(!current())return;await loadLeaderRepeated(f,token,repeatGen);if(!current())return;
-  lrRiskState.overviewReady=true;lrNode('lrOverviewResults').hidden=false;lrNode('lrOverviewEmpty').hidden=true;lrRenderInsights();
+  lrRiskState.overviewReady=true;lrNode('lrThreeYearNote').hidden=f.academic_years.length!==3;lrNode('lrOverviewResults').hidden=false;lrNode('lrOverviewEmpty').hidden=true;lrRenderInsights();
   requestAnimationFrame(()=>{if(lrRiskState.page==='risk-analytics')leaderRiskMockCharts.forEach(c=>{try{c.resize();}catch(e){}});});
   lrStatus(leaderRepeatedState.data?'ประมวลผลภาพรวมเรียบร้อย':'ภาพรวมพร้อมใช้งาน แต่ Repeated Risk ยังไม่สำเร็จ','success');
  }catch(e){if(current()){lrHideOverview();lrStatus('ประมวลผลไม่สำเร็จ กรุณาลองใหม่','error');console.warn('Leader Risk:',e?.code||'NETWORK_OR_VALIDATION_ERROR');}}
@@ -12613,7 +12490,7 @@ const ltKeys=['teachers','subjects'];
 const ltFields=['area','year','term','class','room','type','entity','status','sort','order'];
 const ltScopeFields=['area','year','term','class','room','type'];
 const ltCountKeys=['reported_records','grade_0','grade_r','grade_ms','grade_mp','total_risk_records','resolved_records','pending_records','unresolved_records','outstanding_records','missing_offering_records'];
-const ltKpiKeys=['teacher_count','subject_count','reported_records','total_risk_records','risk_rate','resolved_records','pending_records','outstanding_records'];
+const ltKpiKeys=['teacher_count','subject_count','reported_records','total_risk_records'];
 const ltLabels={area:'ทุกกลุ่มสาระ',year:'ทุกปีในช่วง 3 ปีล่าสุด',term:'ทุกภาคเรียน',class:'ทุกระดับชั้น',room:'ทุกห้อง',type:'ทุกประเภท'};
 const ltState=Object.fromEntries(ltKeys.map(k=>[k,{gen:0,busy:false,options:null,data:null,filters:null,prefill:null}]));
 let ltSessionGeneration=0,ltExpiryTimer=null;
@@ -12627,7 +12504,7 @@ const ltValid=t=>t.length>=32&&leaderRepeatedSessionValid(t);
 const ltCount=v=>Number.isSafeInteger(v)&&v>=0;
 function ltStatus(k,msg,kind=''){const n=lrNode('lrViewStatus_'+k);n.textContent=msg;n.className='lr-status'+(kind?' lr-'+kind:'');}
 function ltSelect(k,f,items,label=ltLabels[f],selected=ltField(k,f).value){setRiskSelectOptions(ltField(k,f).id,items,{allLabel:label,selectedValue:selected});}
-function ltClear(k){const s=ltState[k];s.data=null;s.filters=null;ltNode(k,'results').hidden=true;ltNode(k,'body').replaceChildren();ltNode(k,'head').replaceChildren();for(const f of ['scope','matched','page','title'])ltNode(k,f).textContent='';for(const f of ltKpiKeys)ltNode(k,'k_'+f).textContent='—';}
+function ltClear(k){const s=ltState[k];s.data=null;s.filters=null;ltNode(k,'results').hidden=true;ltNode(k,'body').replaceChildren();ltNode(k,'head').replaceChildren();for(const f of ['scope','matched','page','title'])ltNode(k,f).textContent='';for(const f of ltKpiKeys)ltNode(k,'k_'+f).textContent='—';lrResetResolutionFlow(ltNode(k,'flow'));}
 function ltControls(k){const s=ltState[k],b=s.busy;for(const f of ltFields)ltField(k,f).disabled=b||!s.options||(f==='room'&&!ltField(k,'class').value);lrNode('lrRun_'+k).disabled=b||!s.options;lrNode('lrReload_'+k).disabled=b;lrNode('lrReset_'+k).disabled=b;ltNode(k,'prev').disabled=b||!s.data||s.data.page<=1;ltNode(k,'next').disabled=b||!s.data||s.data.page>=s.data.total_pages;}
 function ltWatch(t){clearTimeout(ltExpiryTimer);const sg=ltSessionGeneration;if(!leaderSessionExpiresAt)return;const check=()=>{if(sg!==ltSessionGeneration)return;if(!ltValid(t)){lrResetRiskSession();return;}ltExpiryTimer=setTimeout(check,Math.max(1,Math.min(Date.parse(leaderSessionExpiresAt)-Date.now(),2147483647)));};check();}
 function ltResetSession(){lmClose(false);ltSessionGeneration++;ltOptionCache.clear();clearTimeout(ltExpiryTimer);ltExpiryTimer=null;for(const k of ltKeys){const s=ltState[k];s.gen++;s.busy=false;s.options=null;s.prefill=null;ltClear(k);for(const f of ltScopeFields)ltSelect(k,f,[],ltLabels[f],'');ltSelect(k,'entity',[],`ทุก${ltName(k)}`,'');for(const f of ['status','sort','order'])ltField(k,f).selectedIndex=0;ltStatus(k,'รอโหลดตัวเลือก');ltControls(k);}}
@@ -12647,13 +12524,32 @@ function ltReset(k){const s=ltState[k];s.gen++;s.busy=false;s.prefill=null;ltCle
 function ltFilters(k){return {...ltScope(k),p_view:ltView(k),p_entity_id:ltField(k,'entity').value||null,p_group:'summary',p_status:ltField(k,'status').value||'all',p_sort:ltField(k,'sort').value,p_order:ltField(k,'order').value,p_page_size:25};}
 function ltCheckCounts(r){if(!r||!ltCountKeys.every(f=>ltCount(r[f]))||r.grade_0+r.grade_r+r.grade_ms+r.grade_mp!==r.total_risk_records||r.resolved_records+r.pending_records+r.unresolved_records!==r.total_risk_records||r.pending_records+r.unresolved_records!==r.outstanding_records||r.total_risk_records>r.reported_records||r.missing_offering_records>r.reported_records||(r.reported_records===0?r.risk_rate!==null:typeof r.risk_rate!=='number'||!Number.isFinite(r.risk_rate)||Math.abs(r.risk_rate-r.total_risk_records*100/r.reported_records)>0.005001))throw Error('INVALID_COUNTS');}
 function ltValidate(d,f,page){ltCheckScope(d,f);if(d.reference_year!=null&&(!Number.isSafeInteger(d.reference_year)||d.minimum_year!==d.reference_year-2))throw Error('INVALID_YEARS');if(!['ok','no_data'].includes(d.status)||d.view!==f.p_view||d.group!==f.p_group||d.entity_id!==f.p_entity_id||d.filters.status!==f.p_status||d.filters.sort!==f.p_sort||d.filters.order!==f.p_order||d.page!==page||d.page_size!==f.p_page_size||!ltCount(d.total_rows)||!ltCount(d.scope_rows)||d.total_rows>d.scope_rows||d.total_pages!==Math.ceil(d.total_rows/d.page_size)||!Array.isArray(d.rows)||d.returned_rows!==d.rows.length||d.rows.length!==Math.max(0,Math.min(d.page_size,d.total_rows-(page-1)*d.page_size))||d.matched_kpi?.matched_rows!==d.total_rows)throw Error('INVALID_SUMMARY');ltCheckCounts(d.kpi);ltCheckCounts(d.matched_kpi);if(!['teacher_count','subject_count','offering_count','context_count'].every(x=>ltCount(d.kpi[x]))||ltCountKeys.some(x=>d.matched_kpi[x]>d.kpi[x]))throw Error('INVALID_KPI');const seen=new Set();for(const [i,r] of d.rows.entries()){ltCheckCounts(r);const id=r[f.p_view+'_id'];const key=JSON.stringify([r.teacher_id,r.subject_id,r.subject_offering_id,r.academic_year,r.term,r.class_level,r.room]);if(!id||(f.p_entity_id&&id!==f.p_entity_id)||((f.p_group==='offering'||f.p_entity_id)&&(!r.teacher_id||!r.subject_id))||seen.has(key)||r.row_number!==(page-1)*d.page_size+i+1)throw Error('INVALID_ROW');if(f.p_group==='period'&&(!r.teacher_id||!r.subject_id||r.subject_offering_id!=null||r.class_level!=null||r.room!=null||!Number.isSafeInteger(r.academic_year)||![1,2].includes(r.term)||r.academic_year<d.minimum_year||r.academic_year>d.reference_year||(f.p_year&&f.p_year!==r.academic_year)||(f.p_term&&f.p_term!==r.term)))throw Error('INVALID_PERIOD_ROW');if(f.p_group==='offering'&&(r.context_count!==1||!Number.isSafeInteger(r.academic_year)||![1,2].includes(r.term)||(f.p_year&&f.p_year!==r.academic_year)||(f.p_term&&f.p_term!==r.term)||(f.p_class&&f.p_class!==r.class_level)||(f.p_room&&f.p_room!==r.room)))throw Error('INVALID_CONTEXT');seen.add(key);}}
+// Shared resolution KPI presentation (all three views and both detail modes).
+function lrResetResolutionFlow(root){
+ if(!root)return;
+ for(const key of ['outstanding','pending','resolved','rate'])root.querySelector('[data-flow="'+key+'"]').textContent='—';
+ root.querySelector('[data-flow="bar"]').style.width='0%';
+ root.querySelector('[data-flow="note"]').textContent='รอประมวลผลข้อมูล';
+}
+function lrRenderResolutionFlow(root,k){
+ if(!root)return;
+ const total=Number(k.total_risk_records),resolved=Number(k.resolved_records),pending=Number(k.pending_records),outstanding=Number(k.outstanding_records);
+ const rate=total>0?resolved*100/total:0;
+ const set=(key,value)=>{root.querySelector('[data-flow="'+key+'"]').textContent=value;};
+ set('outstanding',outstanding.toLocaleString('th-TH'));
+ set('pending',pending.toLocaleString('th-TH'));
+ set('resolved',resolved.toLocaleString('th-TH'));
+ set('rate',rate.toFixed(2)+'%');
+ root.querySelector('[data-flow="bar"]').style.width=Math.max(0,Math.min(100,rate))+'%';
+ set('note',`${resolved.toLocaleString('th-TH')} จาก ${total.toLocaleString('th-TH')} รายการ`);
+}
 function ltRate(n){return n===null?'—':n.toFixed(2)+'%';}
 function ltLinkCell(tr,text,action){const td=tr.insertCell();if(!action){td.textContent=text||'—';return td;}const btn=document.createElement('button');btn.type='button';btn.className='lr-text-link';btn.textContent=text||'—';btn.addEventListener('click',action);td.append(btn);return td;}
 const ltDisplayCounts=[['reported_records','ทั้งหมด'],['grade_0','0'],['grade_r','ร'],['grade_ms','มส'],['grade_mp','มผ'],['total_risk_records','รวม'],['resolved_records','แก้สำเร็จ'],['pending_records','รออนุมัติ'],['unresolved_records','ยังไม่แก้'],['outstanding_records','คงค้าง'],['risk_rate','ร้อยละ']];
 function ltFollow(k,r,origin=null){const id=r[ltView(k)+'_id'];if(!id||!ltValid(ltToken()))return;const source=origin==='student'?{}:origin==='modal'?lmState.scope:ltState[lrRiskState.page.slice(5)]?.filters||{};const cls=r.class_level||source.p_class||null;const room=r.room||source.p_room||null;const a={p_learning_area:source.p_learning_area||null,p_subject_type:source.p_subject_type||null,p_year:r.academic_year||source.p_year||null,p_term:r.term||source.p_term||null,p_class:cls,p_room:cls?room:null};return lmOpen(r,a,ltView(k),origin==='modal'?'cross':'root');}
 function ltHead(head,cols){head.replaceChildren();const hr=head.insertRow();for(const [,label] of cols){const th=document.createElement('th');th.scope='col';th.textContent=label;hr.append(th);}}
 function ltValueCell(tr,x,r){const td=lrTd(tr,x==='risk_rate'?ltRate(r[x]):lrFmt(r[x]));if(x==='outstanding_records')td.classList.add('lm-outstanding');return td;}
-function ltRender(k,d,f){const keyLabel=ltName(k),single=Boolean(f.p_entity_id);for(const x of ltKpiKeys)ltNode(k,'k_'+x).textContent=x==='risk_rate'?ltRate(d.kpi[x]):lrFmt(d.kpi[x]);ltNode(k,'title').textContent=single?(k==='teachers'?'รายวิชาที่ครูสอน':'ครูที่สอนรายวิชา'):`อันดับ${keyLabel}`;ltNode(k,'scope').textContent=`${d.minimum_year??'—'}–${d.reference_year??'—'} · ปี ${f.p_year||'ทั้งหมด'} · ภาค ${f.p_term||'ทั้งหมด'} · ${f.p_class||'ทุกชั้น'}${f.p_room?'/'+f.p_room:''} · ${f.p_learning_area||'ทุกกลุ่มสาระ'} · ${f.p_subject_type||'ทุกประเภท'}${single?' · '+(ltField(k,'entity').selectedOptions[0]?.textContent||'') :''}`;ltNode(k,'matched').textContent=`KPI ด้านบน = ขอบเขตทั้งหมดก่อนกรองสถานะ · ตารางตรงสถานะ ${lrFmt(d.total_rows)} จาก ${lrFmt(d.scope_rows)} แถว · ผลการเรียน ${lrFmt(d.matched_kpi.reported_records)} · เสี่ยง ${lrFmt(d.matched_kpi.total_risk_records)} · คงค้าง ${lrFmt(d.matched_kpi.outstanding_records)} · ร้อยละ ${ltRate(d.matched_kpi.risk_rate)}`;const cols=[['row_number','ที่']];if(single||k==='teachers')cols.push(['teacher','ครูผู้สอน']);if(single||k==='subjects')cols.push(['subject','รหัส / ชื่อวิชา']);if(!single)cols.push(['count',k==='teachers'?'รายวิชา':'ครูผู้สอน']);cols.push(...ltDisplayCounts);ltHead(ltNode(k,'head'),cols);const body=ltNode(k,'body');body.replaceChildren();for(const r of d.rows){const tr=body.insertRow();for(const [x] of cols){if(x==='teacher')ltLinkCell(tr,r.teacher_name,r.teacher_id?()=>ltFollow('teachers',r):null).className='lt-label';else if(x==='subject')ltLinkCell(tr,`${r.subject_code||''} ${r.subject_name||''}`.trim(),r.subject_id?()=>ltFollow('subjects',r):null).className='lt-label';else if(x==='count')lrTd(tr,lrFmt(k==='teachers'?r.subject_count:r.teacher_count));else ltValueCell(tr,x,r);}}if(!d.rows.length)lsEmptyRow(body,cols.length,d.kpi.reported_records?'ไม่พบแถวที่ตรงสถานะที่เลือก':'ไม่พบข้อมูลผลการเรียนที่รายงานแล้วในขอบเขตนี้');ltNode(k,'page').textContent=d.total_pages?`หน้า ${lrFmt(d.page)} / ${lrFmt(d.total_pages)} · แสดง ${lrFmt(d.returned_rows)} จาก ${lrFmt(d.total_rows)} แถว`:'ไม่พบรายการ';ltNode(k,'results').hidden=false;}
+function ltRender(k,d,f){const keyLabel=ltName(k),single=Boolean(f.p_entity_id);for(const x of ltKpiKeys)ltNode(k,'k_'+x).textContent=lrFmt(d.kpi[x]);lrRenderResolutionFlow(ltNode(k,'flow'),d.kpi);ltNode(k,'title').textContent=single?(k==='teachers'?'รายวิชาที่ครูสอน':'ครูที่สอนรายวิชา'):`อันดับ${keyLabel}`;ltNode(k,'scope').textContent=`${d.minimum_year??'—'}–${d.reference_year??'—'} · ปี ${f.p_year||'ทั้งหมด'} · ภาค ${f.p_term||'ทั้งหมด'} · ${f.p_class||'ทุกชั้น'}${f.p_room?'/'+f.p_room:''} · ${f.p_learning_area||'ทุกกลุ่มสาระ'} · ${f.p_subject_type||'ทุกประเภท'}${single?' · '+(ltField(k,'entity').selectedOptions[0]?.textContent||'') :''}`;ltNode(k,'matched').textContent=`KPI ด้านบน = ขอบเขตทั้งหมดก่อนกรองสถานะ · ตารางตรงสถานะ ${lrFmt(d.total_rows)} จาก ${lrFmt(d.scope_rows)} แถว · ผลการเรียน ${lrFmt(d.matched_kpi.reported_records)} · เสี่ยง ${lrFmt(d.matched_kpi.total_risk_records)} · คงค้าง ${lrFmt(d.matched_kpi.outstanding_records)} · ร้อยละ ${ltRate(d.matched_kpi.risk_rate)}`;const cols=[['row_number','ที่']];if(single||k==='teachers')cols.push(['teacher','ครูผู้สอน']);if(single||k==='subjects')cols.push(['subject','รหัส / ชื่อวิชา']);if(!single)cols.push(['count',k==='teachers'?'รายวิชา':'ครูผู้สอน']);cols.push(...ltDisplayCounts);ltHead(ltNode(k,'head'),cols);const body=ltNode(k,'body');body.replaceChildren();for(const r of d.rows){const tr=body.insertRow();for(const [x] of cols){if(x==='teacher')ltLinkCell(tr,r.teacher_name,r.teacher_id?()=>ltFollow('teachers',r):null).className='lt-label';else if(x==='subject')ltLinkCell(tr,`${r.subject_code||''} ${r.subject_name||''}`.trim(),r.subject_id?()=>ltFollow('subjects',r):null).className='lt-label';else if(x==='count')lrTd(tr,lrFmt(k==='teachers'?r.subject_count:r.teacher_count));else ltValueCell(tr,x,r);}}if(!d.rows.length)lsEmptyRow(body,cols.length,d.kpi.reported_records?'ไม่พบแถวที่ตรงสถานะที่เลือก':'ไม่พบข้อมูลผลการเรียนที่รายงานแล้วในขอบเขตนี้');ltNode(k,'page').textContent=d.total_pages?`หน้า ${lrFmt(d.page)} / ${lrFmt(d.total_pages)} · แสดง ${lrFmt(d.returned_rows)} จาก ${lrFmt(d.total_rows)} แถว`:'ไม่พบรายการ';ltNode(k,'results').hidden=false;}
 async function ltRun(k,page=1){const s=ltState[k],t=ltToken();if(s.busy||!s.options||!ltValid(t))return;const f=page===1?ltFilters(k):s.filters;if(!f)return;const gen=++s.gen;const current=()=>gen===s.gen&&ltValid(t);s.busy=true;ltClear(k);ltControls(k);ltStatus(k,'กำลังประมวลผล…');ltWatch(t);try{const {data,error}=await supabaseClient.rpc('leader_get_teaching_risk_summary_v3_session',{p_token:t,...f,p_page:page});if(!current())return;if(error)throw error;ltValidate(data,f,page);s.data=data;s.filters=f;ltRender(k,data,f);ltStatus(k,'แสดงข้อมูลเรียบร้อย','success');}catch(e){if(current()){ltClear(k);ltStatus(k,'โหลดสถิติไม่สำเร็จ กรุณากดแสดงข้อมูลใหม่','error');console.warn('Teaching summary:',e?.code||e?.message||'NETWORK');}}finally{if(current()){s.busy=false;ltControls(k);}}}
 // ===== Shared teacher / subject detail modal: V3 + reconstructed history =====
 const lmState={gen:0,scope:null,entity:null,view:null,data:null,history:null,opener:null,options:null,stack:[],restoreKey:null,series:new Map()};
@@ -12666,7 +12562,7 @@ const lmGroups=h=>h?.[lmState.view==='subject'?'monthly_by_teacher_period':'mont
 const lmOtherName=r=>lmState.view==='subject'?(r.teacher_name||r.teacher_code||'ไม่ระบุชื่อ'):`${r.subject_code||''} ${r.subject_name||''}`.trim();
 const lmCumulativeKey=id=>JSON.stringify([id,'all']);
 function lmStatus(msg,kind=''){lm('Status').textContent=msg;lm('Status').className='lr-status'+(kind?' lr-'+kind:'');}
-function lmClear(){ldClose(false);lmState.data=null;lmState.history=null;lmState.series.clear();lm('Results').hidden=true;for(const id of ['Kpis','Overall','Head','Body','Foot','Subject','SubjectChart'])lm(id).replaceChildren();lm('Quality').textContent='';}
+function lmClear(){ldClose(false);lmState.data=null;lmState.history=null;lmState.series.clear();lm('Results').hidden=true;for(const id of ['Kpis','Overall','Head','Body','Foot','Subject','SubjectChart'])lm(id).replaceChildren();lm('Quality').textContent='';lrResetResolutionFlow(lm('Flow'));}
 function lmClose(restore=true){const opener=lmState.opener;lmState.gen++;lmState.scope=null;lmState.entity=null;lmState.view=null;lmState.options=null;lmState.opener=null;lmState.stack=[];lmState.restoreKey=null;lm('BackBtn').hidden=true;lmClear();lm('Year').replaceChildren();lm('Term').replaceChildren();lm('Name').textContent='รายละเอียดครูผู้สอน';lm('Context').textContent='';lm('FilterNote').textContent='';lm('TableNote').textContent='';lmStatus('');if(lm('Dialog').open)lm('Dialog').close();document.body.classList.remove('lm-open');if(restore&&opener?.isConnected)opener.focus();}
 function lmOpt(n,value,label){const o=document.createElement('option');o.value=String(value??'');o.textContent=label;n.append(o);}
 function lmFillTerms(preferred){const n=lm('Term');n.replaceChildren();lmOpt(n,'','ทุกภาคเรียน');const y=Number(lm('Year').value)||null;for(const t of [1,2])if(lmState.options.periods.some(p=>(!y||p.academic_year===y)&&p.term===t))lmOpt(n,t,'ภาคเรียนที่ '+t);n.value=Array.from(n.options).some(o=>o.value===String(preferred??''))?String(preferred??''):'';}
@@ -12677,7 +12573,8 @@ async function lmLoad(){const t=ltToken(),entity=lmState.entity,view=lmState.vie
 function lmKpi(label,value,cls=''){const box=document.createElement('div');if(cls)box.className=cls;const span=document.createElement('span');span.textContent=label;const b=document.createElement('strong');b.textContent=lrFmt(value);box.append(span,b);lm('Kpis').append(box);}
 function lmRender(){
  const {d,rows}=lmState.data,h=lmState.history,k=d.kpi,isSubject=lmState.view==='subject',other=isSubject?'ครูผู้สอน':'รายวิชา',countKey=isSubject?'teacher_count':'subject_count';
- for(const [label,key] of [[other,countKey],['ผลการเรียนทั้งหมด','reported_records'],['รายการเสี่ยง','total_risk_records'],['แก้สำเร็จ','resolved_records'],['รออนุมัติ','pending_records'],['ยังไม่แก้','unresolved_records'],['คงค้าง','outstanding_records']])lmKpi(label,k[key]);
+ for(const [label,key] of [[other,countKey],['ผลการเรียนทั้งหมด','reported_records'],['รายการเสี่ยง','total_risk_records']])lmKpi(label,k[key]);
+ lrRenderResolutionFlow(lm('Flow'),k);
  const cols=[['row_number','ที่'],['period','ปี–ภาค'],['other',isSubject?'ครูผู้สอน':'รหัส / ชื่อวิชา'],...ltDisplayCounts];ltHead(lm('Head'),cols);
  const sorted=[...rows].sort((a,b)=>b.academic_year-a.academic_year||b.term-a.term||lmOtherName(a).localeCompare(lmOtherName(b),'th')||lmKey(a).localeCompare(lmKey(b)));
  const groups=lmGroups(h);for(const g of groups){const key=lmKey(g);lmState.series.set(key,{months:g.months,title:`${lmOtherName(g)} · ${g.academic_year}/${g.term}`,rowKeys:[key]});}
