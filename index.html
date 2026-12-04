@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="LeaderPR">
-  <meta name="leaderpr-build" content="2026120403">
-  <meta name="leaderpr-version" content="1.0.3">
+  <meta name="leaderpr-build" content="2026120404">
+  <meta name="leaderpr-version" content="1.0.4">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/leaderpr-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/leaderpr-180.png">
@@ -4929,7 +4929,7 @@ body{
 @media print{.lpwa-info,.lpwa-version,.lpwa-install,#lpwaUpdate,#lpwaOffline,#lpwaHelp{display:none!important}}
 </style>
 <style id="lrResolutionFlowStyles">
-/* LeaderPR 1.0.3: common resolution flow, separate from the summary metrics. */
+/* LeaderPR 1.0.4: common resolution flow, separate from the summary metrics. */
 #lrOverviewResults .risk-kpi-card .risk-kpi-icon{
  display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;
  border-radius:12px;background:var(--lr-edge)!important;color:var(--lr-ink)!important;
@@ -4939,7 +4939,7 @@ body{
 #lrOverviewResults .risk-kpi-card:nth-child(2) .risk-kpi-icon,
 #lrOverviewResults .risk-kpi-card:nth-child(7) .risk-kpi-icon{font-size:21px;width:36px;height:36px;justify-content:center;}
 .lr-flow-shell{container-type:inline-size;min-width:0;width:100%;}
-.lr-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;align-items:stretch;}
+.lr-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;align-items:stretch;}
 .lr-flow-card{position:relative;min-width:0;min-height:124px;display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--flow-edge);border-radius:17px;background:var(--flow-bg);color:var(--flow-ink);}
 .lr-flow-outstanding{--flow-bg:#fff1f2;--flow-edge:#fecdd3;--flow-ink:#be123c;}
 .lr-flow-pending{--flow-bg:#fffbeb;--flow-edge:#fde68a;--flow-ink:#b45309;}
@@ -4951,16 +4951,16 @@ body{
 .lr-flow-note{font-size:12px;color:#52667e;line-height:1.5;margin-top:auto;}
 .lr-flow-track{height:8px;border-radius:99px;background:#dce7e1;overflow:hidden;margin:4px 0 0;}
 .lr-flow-track span{display:block;height:100%;background:linear-gradient(90deg,#0f9d58,#22c55e);border-radius:99px;}
-.lr-flow-card:not(:last-child)::after{content:'→';position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);width:20px;text-align:center;font:700 21px/1 sans-serif;color:#64748b;pointer-events:none;}
+.lr-flow-card:not(:last-child)::after{content:'';position:absolute;left:calc(100% + 21px);top:50%;transform:translate(-50%,-50%);width:24px;height:34px;background:#64748b;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none;}
 .lt-kpis>div:last-child,.lm-kpis>div:last-child{background:#fff7ed!important;border-color:#fed7aa!important;--lr-ink:#c2410c;}
 #lmKpis{grid-template-columns:repeat(3,minmax(0,1fr));}
 @container (max-width:680px){
- .lr-flow-grid{grid-template-columns:minmax(0,1fr);gap:27px;}
+ .lr-flow-grid{grid-template-columns:minmax(0,1fr);gap:36px;}
  .lr-flow-card{min-height:95px;padding:12px 14px;}
- .lr-flow-card:not(:last-child)::after{content:'↓';left:50%;top:calc(100% + 3px);transform:translateX(-50%);}
+ .lr-flow-card:not(:last-child)::after{left:50%;top:calc(100% + 19px);transform:translate(-50%,-50%);width:34px;height:24px;clip-path:polygon(0 0,100% 0,50% 100%);}
 }
 @media(max-width:520px){#lmKpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media print{.lr-flow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}.lr-flow-card:not(:last-child)::after{content:'→';left:100%;top:50%;transform:translateY(-50%);}.lr-flow-card{break-inside:avoid;}}
+@media print{.lr-flow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}.lr-flow-card:not(:last-child)::after{left:calc(100% + 13px);top:50%;transform:translate(-50%,-50%);width:14px;height:20px;clip-path:polygon(0 0,100% 50%,0 100%);print-color-adjust:exact;-webkit-print-color-adjust:exact;}.lr-flow-card{break-inside:avoid;}}
 </style>
 </head>
 
@@ -5043,7 +5043,7 @@ body{
           <button id="leaderLoginBtn" class="leader-login-submit" type="submit">↪ เข้าสู่ระบบ</button>
           <div id="leaderLoginStatus" class="leader-login-status info"></div>
           </form>
-<div class="lpwa-info"><button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button><span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.3</span></div>
+<div class="lpwa-info"><button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button><span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.4</span></div>
         </section>
 
         <section class="leader-login-info">
@@ -5152,7 +5152,7 @@ body{
 
       <div class="leader-sidebar-footer">
 <button class="lpwa-install" type="button" data-lpwa-install hidden title="ติดตั้ง LeaderPR" aria-label="ติดตั้ง LeaderPR">📲 <span class="lpwa-install-label">ติดตั้ง LeaderPR</span></button>
-<span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.3</span>
+<span class="lpwa-version" data-lpwa-version>LeaderPR PWA 1.0.4</span>
         <button class="leader-logout" id="leaderLogoutBtn" type="button">
           <span>🚪</span>
           <span>ออกจากระบบ</span>
