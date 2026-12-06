@@ -5550,15 +5550,16 @@ body{
 
   <div class="risk-filter-grid">
 
+    <div class="risk-filter-field"><label for="riskMode">รูปแบบการนับ</label><select id="riskMode"><option value="cumulative">สะสมตามช่วงชั้น</option><option value="year">เฉพาะปีอ้างอิง</option><option value="history">ประวัติการสอนย้อนหลัง 3 ปี</option></select></div>
     <div class="risk-filter-field">
-      <label for="riskYear">ปีการศึกษา</label>
+      <label for="riskYear">ปีการศึกษาอ้างอิง</label>
       <select id="riskYear">
         <option value="">กำลังโหลด...</option>
       </select>
     </div>
 
     <div class="risk-filter-field">
-      <label for="riskTerm">ภาคเรียน</label>
+      <label for="riskTerm">ภาคเรียนอ้างอิง</label>
       <select id="riskTerm">
         <option value="">ทุกภาคเรียน</option>
         <option value="1">1</option>
@@ -5566,8 +5567,10 @@ body{
       </select>
     </div>
 
+    <div class="risk-filter-field"><label for="riskTeachingYear">ปีที่สอนจริง</label><select id="riskTeachingYear"><option value="">ทั้งหมด</option></select></div>
+    <div class="risk-filter-field"><label for="riskTeachingTerm">ภาคที่สอนจริง</label><select id="riskTeachingTerm"><option value="">ทั้งหมด</option></select></div>
     <div class="risk-filter-field">
-      <label for="riskClass">ระดับชั้น</label>
+      <label for="riskClass">ระดับชั้นตามรูปแบบการนับ</label>
       <select id="riskClass">
         <option value="">ทุกระดับชั้น</option>
       </select>
@@ -5616,14 +5619,14 @@ body{
       <section class="risk-analytics-page" id="leaderRiskAnalyticsPage" hidden>
         <div class="risk-shell">
 <div id="lrOverviewEmpty" class="card lr-empty">เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง</div><div id="lrOverviewResults" class="risk-shell" hidden>
-<div id="lrThreeYearNote" class="card" hidden style="padding:10px 16px;color:#475569;font-size:13px;line-height:1.6">รวมผลการเรียนทุกปีในช่วงที่เลือกตามกติกาภาพรวมเดิม · นับนักเรียนไม่ซ้ำด้วย RPC เดิม · ชั้น/ห้องในกราฟอ้างอิงห้องที่มีผลการเรียนในแต่ละภาค ไม่ใช่ห้องปัจจุบัน · นักเรียนที่เปลี่ยนห้องอาจปรากฏในหลายห้อง · รายชื่อเร่งด่วนไม่แสดงชั้น/ห้องในโหมดรวม 3 ปี เพราะข้อมูลเดิมไม่ยืนยันห้องล่าสุด · ความเสี่ยงต่อเนื่องใช้ภาคเรียนอ้างอิงล่าสุด ไม่ใช่ยอดรวม 3 ปี</div>
+<div id="lrThreeYearNote" class="card" hidden style="padding:10px 16px;color:#475569;font-size:13px;line-height:1.6"></div>
 <div class="risk-kpi-grid">
-
+  <article class="risk-kpi-card"><div class="risk-kpi-icon">📊</div><div class="risk-kpi-label">ผลการเรียนทั้งหมด</div><div class="risk-kpi-value" id="riskKpiReported">—</div><div class="risk-kpi-sub">จำนวนรายการที่รายงานแล้วในขอบเขต</div></article>
   <article class="risk-kpi-card dark">
     <div class="risk-kpi-icon">👥</div>
     <div class="risk-kpi-label">นักเรียนที่มี 0 / ร / มส / มผ</div>
     <div class="risk-kpi-value" id="riskKpiStudents">0</div>
-    <div class="risk-kpi-sub">นับนักเรียนไม่ซ้ำตาม RPC เดิม</div>
+    <div class="risk-kpi-sub">นับนักเรียนไม่ซ้ำในขอบเขตที่เลือก</div>
   </article>
 
   <article class="risk-kpi-card">
@@ -5774,7 +5777,7 @@ body{
           </div>
 
           <section class="risk-panel">
-            <div class="risk-panel-head"><div><h2>🚨 นักเรียนที่ควรติดตามเร่งด่วน</h2><p>เรียงตามจำนวนวิชา 0 / ร / มส / มผ จากมากไปน้อย เพื่อจัดลำดับการติดตาม</p></div><span class="risk-tag">Priority List</span></div>
+            <div class="risk-panel-head"><div><h2>🚨 นักเรียนที่ควรติดตามเร่งด่วน</h2><p>เรียงตามจำนวนวิชาที่ยังคงค้างในขอบเขตที่เลือก · กดชื่อนักเรียนเพื่อค้นในเมนูนักเรียน (ตัวกรองของเมนูนั้นแยกกัน)</p></div><span class="risk-tag">Priority List</span></div>
             <div class="risk-table-wrap">
 <table class="risk-table">
 
@@ -5805,12 +5808,12 @@ body{
           </section>
 
             <section class="risk-panel">
-              <div class="risk-panel-head"><div><h2>แนวโน้มย้อนหลัง</h2><p>เปรียบเทียบจำนวน 0 / ร / มส / มผ ย้อนหลังหลายภาคเรียน</p></div><span class="risk-tag">Trend</span></div>
+              <div class="risk-panel-head"><div><h2>แนวโน้มย้อนหลัง</h2><p>จำนวน 0 / ร / มส / มผ ตามปีและภาคที่สอนจริงในขอบเขตที่เลือก</p></div><span class="risk-tag">Trend</span></div>
               <div class="risk-chart-box"><canvas id="riskTrendChart"></canvas></div>
             </section>
 
           <section class="risk-panel" id="leaderRepeatedSection">
-            <div class="risk-panel-head"><div><h2>🔁 นักเรียนที่มีความเสี่ยงต่อเนื่อง</h2><p>ติดตาม 0 / ร / มส / มผ ในช่วงระดับการศึกษาเดียวกัน ไม่รวมประวัติ ม.ต้น กับ ม.ปลาย</p></div><span class="risk-tag">Repeated Risk</span></div>
+            <div class="risk-panel-head"><div><h2>🔁 นักเรียนที่มีความเสี่ยงต่อเนื่อง</h2><p>วิเคราะห์ต่อเนื่องจากภาคเรียนอ้างอิงด้วย Core เดิม ใช้ชั้น/ห้องของกลุ่มอ้างอิง ไม่จำกัดปีหรือภาคที่สอนจริง และไม่รวมประวัติ ม.ต้น กับ ม.ปลาย</p></div><span class="risk-tag">Repeated Risk</span></div>
             <div id="leaderRepeatedStatus" class="lr-note" role="status" aria-live="polite">รอประมวลผลข้อมูล</div>
             <div id="leaderRepeatedContent" hidden>
               <div id="leaderRepeatedReference" class="lr-note"></div>
@@ -10038,16 +10041,10 @@ const trendChart =
 // ================================================
 let leaderRiskFilterOptionsLoaded = false;
 
-let leaderRiskFilterOptions = {
-  referenceYear: null,
-  years: [],
-  terms: [],
-  classLevels: [],
-  learningAreas: [],
-  subjectTypes: [],
-  roomsByClass: []
-};
-
+let leaderRiskFilterOptions = {roomsByClass: []};
+let lrOverviewOptions=null;
+let lrStudentRoomPromise=null;
+let lrStudentRoomLoaded=false;
 
 function setRiskSelectOptions(
   selectId,
@@ -10129,8 +10126,7 @@ function renderLeaderRiskRoomOptions(){
   const roomItems = [];
 
   (
-    leaderRiskFilterOptions
-      .roomsByClass || []
+    lrOverviewOptions?.rooms_by_class || []
   ).forEach(group => {
 
     const groupClass =
@@ -10139,7 +10135,7 @@ function renderLeaderRiskRoomOptions(){
       ).trim();
 
     if(
-      classLevel &&
+      !classLevel ||
       groupClass !== classLevel
     ){
       return;
@@ -10233,230 +10229,49 @@ function renderLeaderRiskRoomOptions(){
 }
 
 
-const lrThreeYearValue='last3';
-function lrThreeYearRange(){
-  const y=leaderRiskFilterOptions.referenceYear;
-  return Number.isSafeInteger(y)&&y>=2502&&y<=2700?[y-2,y-1,y]:[];
+const lrOverviewModeLabels={cumulative:'สะสมตามช่วงชั้น',year:'เฉพาะปีอ้างอิง',history:'ประวัติการสอนย้อนหลัง 3 ปี'};
+function lrOverviewScope(){
+ const v=id=>document.getElementById(id).value;
+ return {p_count_mode:v('riskMode'),p_ref_year:Number(v('riskYear'))||null,p_ref_term:Number(v('riskTerm'))||null,p_year:Number(v('riskTeachingYear'))||null,p_term:Number(v('riskTeachingTerm'))||null,p_class:v('riskClass')||null,p_room:v('riskRoom')?v('riskRoom').split('/').slice(1).join('/'):null,p_learning_area:v('riskLearningArea')||null,p_subject_type:v('riskSubjectType')||null};
 }
-function lrYearLabel(years){
-  if(years.length===3) return `รวม 3 ปีล่าสุด (${years.join('–').replace(/^(\d+)–\d+–(\d+)$/, '$1–$2')})`;
-  return years.length?`ปี ${years.join(', ')}`:'ทุกปีการศึกษา';
+function buildLeaderRiskPayload(){
+ if(!lrOverviewOptions)throw Error('OPTIONS_NOT_READY');
+ const a=lrOverviewScope(),w=ltWireScope(a);
+ // Require a class when selecting a room; the UI keeps these controls consistent.
+ if(a.p_room&&!a.p_class)throw Error('ROOM_WITHOUT_CLASS');
+ if(!a.p_ref_year||!lrOverviewOptions.reference_periods.some(p=>p.academic_year===a.p_ref_year&&(a.p_ref_term===null||p.term===a.p_ref_term)))throw Error('INVALID_REFERENCE');
+ return w;
 }
 function updateLeaderRiskFilterSummary(){
-
-  const year =
-    document
-      .getElementById('riskYear')
-      ?.value || '';
-
-  const term =
-    document
-      .getElementById('riskTerm')
-      ?.value || '';
-
-  const classLevel =
-    document
-      .getElementById('riskClass')
-      ?.value || '';
-
-  const room =
-    document
-      .getElementById('riskRoom')
-      ?.value || '';
-
-  const area =
-    document
-      .getElementById(
-        'riskLearningArea'
-      )
-      ?.value || '';
-
-  const subjectType =
-    document
-      .getElementById(
-        'riskSubjectType'
-      )
-      ?.value || '';
-
-  const box =
-    document.getElementById(
-      'riskFilterSummary'
-    );
-
-  if(!box) return;
-
-
-  const values = [
-    year===lrThreeYearValue
-      ? lrYearLabel(lrThreeYearRange())
-      : (year ? `ปี ${year}` : 'ทุกปีการศึกษา'),
-
-    term
-      ? `ภาคเรียน ${term}`
-      : 'ทุกภาคเรียน',
-
-    classLevel ||
-      'ทุกระดับชั้น',
-
-    room ||
-      'ทุกห้อง',
-
-    area ||
-      'ทุกกลุ่มสาระ',
-
-    subjectType ||
-      'ทุกประเภทวิชา'
-  ];
-
-
-  box.innerHTML =
-    values
-      .map(
-        value =>
-          `<span class="risk-filter-chip">${
-            escapeHtmlText(value)
-          }</span>`
-      )
-      .join('');
+ const a=lrOverviewScope(),v=[lrOverviewModeLabels[a.p_count_mode],`อ้างอิง ${a.p_ref_year||'ล่าสุด'}/${a.p_ref_term||'ล่าสุด'}`,`ปีที่สอน ${a.p_year||'ทั้งหมด'}`,`ภาคที่สอน ${a.p_term||'ทั้งหมด'}`,a.p_class||'ทุกระดับชั้น',a.p_room?`${a.p_class}/${a.p_room}`:'ทุกห้อง',a.p_learning_area||'ทุกกลุ่มสาระ',a.p_subject_type||'ทุกประเภทวิชา'];
+ document.getElementById('riskFilterSummary').innerHTML=v.map(x=>`<span class="risk-filter-chip">${escapeHtmlText(x)}</span>`).join('');
 }
-
-function buildLeaderRiskPayload(){
-
-  const rawYear=String(document.getElementById('riskYear')?.value||'');
-  const year=Number(rawYear);
-  const years=rawYear===lrThreeYearValue?lrThreeYearRange():
-    (Number.isSafeInteger(year)&&year>=2500&&year<=2700?[year]:[]);
-  if(!years.length)throw Error('RISK_YEAR_UNAVAILABLE');
-
-  const term =
-    Number(
-      document
-        .getElementById('riskTerm')
-        ?.value || ''
-    );
-
-  const classLevel =
-    String(
-      document
-        .getElementById('riskClass')
-        ?.value || ''
-    ).trim();
-
-  const room =
-    String(
-      document
-        .getElementById('riskRoom')
-        ?.value || ''
-    ).trim();
-
-  const learningArea =
-    String(
-      document
-        .getElementById('riskLearningArea')
-        ?.value || ''
-    ).trim();
-
-  const subjectType =
-    String(
-      document
-        .getElementById('riskSubjectType')
-        ?.value || ''
-    ).trim();
-
-
-  return {
-
-    academic_years: years,
-
-    terms:
-      [1,2].includes(term)
-        ? [term]
-        : (rawYear===lrThreeYearValue?[1,2]:[]),
-
-    class_levels:
-      classLevel
-        ? [classLevel]
-        : [],
-
-    rooms:
-      room
-        ? [room]
-        : [],
-
-    learning_areas:
-      learningArea
-        ? [learningArea]
-        : [],
-
-    subject_types:
-      subjectType
-        ? [subjectType]
-        : [],
-
-    // ตอนนี้หน้า Risk ยังไม่ได้เพิ่มตัวเลือกรายวิชา
-    subject_ids: []
-
-  };
-
+function lrOverviewCounts(r,totalKey){
+ const keys=[totalKey,'grade_0_records','grade_r_records','grade_ms_records','grade_mp_records','resolved_records','pending_records','unresolved_records','outstanding_records'];
+ if(!r||!keys.every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)||r.grade_0_records+r.grade_r_records+r.grade_ms_records+r.grade_mp_records!==r[totalKey]||r.resolved_records+r.pending_records+r.unresolved_records!==r[totalKey]||r.pending_records+r.unresolved_records!==r.outstanding_records)throw Error('INVALID_OVERVIEW_COUNTS');
 }
+function lrValidateOverview(d,f,cutoff){
+ const fail=()=>{throw Error('INVALID_OVERVIEW_RESPONSE');};
+ if(!d||!['ok','no_data'].includes(d.status)||d.reference_year!==f.p_year||d.selected_term!==f.p_term||d.reference_term!==cutoff||d.count_mode!==f.p_count_mode||d.teaching_year!==f.p_teaching_year||d.teaching_term!==f.p_teaching_term||!ltSameFilters(d.filters,f.p_filters)||!['current','historical'].includes(d.cohort_mode)||d.scope_mode!==(f.p_count_mode==='history'?'teaching_history':d.cohort_mode))fail();
+ const s=d.summary,u=d.urgent_kpi,valid=n=>Number.isSafeInteger(n)&&n>=0;
+ lrOverviewCounts(s,'total_risk_records');
+ if(!valid(s.reported_records)||!valid(s.total_risk_students)||s.total_risk_records>s.reported_records||s.total_risk_students>s.total_risk_records||(d.status==='no_data')!==(s.reported_records===0)||!valid(d.unidentified_risk_records))fail();
+ if(!u||!['students_1plus','students_2plus','students_3plus','students_5plus','max_subject_count'].every(k=>valid(u[k]))||u.students_1plus>s.total_risk_students||u.students_1plus<u.students_2plus||u.students_2plus<u.students_3plus||u.students_3plus<u.students_5plus)fail();
+ for(const k of ['by_class','by_room','by_learning_area','trend','room_structure','top_students','top_subjects'])if(!Array.isArray(d[k]))fail();
+ for(const k of ['by_class','by_room','by_learning_area','trend']){for(const r of d[k])lrOverviewCounts(r,'total_records');for(const c of ['grade_0_records','grade_r_records','grade_ms_records','grade_mp_records','resolved_records','pending_records','unresolved_records','outstanding_records'])if(d[k].reduce((n,r)=>n+r[c],0)!==s[c])fail();if(d[k].reduce((n,r)=>n+r.total_records,0)!==s.total_risk_records)fail();}
+ if(d.top_subjects.length>10||d.top_students.length>20||d.room_structure.some(r=>!Array.isArray(r.rooms))||d.trend.some(r=>!Number.isSafeInteger(r.academic_year)||![1,2].includes(r.term)||r.academic_year>d.reference_year||(r.academic_year===d.reference_year&&r.term>d.reference_term)))fail();
+ for(const r of d.top_subjects)lrOverviewCounts(r,'total_records');
+ for(const r of d.top_students)if(!valid(r.total_records)||!valid(r.subject_count)||!valid(r.pending_records)||!valid(r.unresolved_records)||r.pending_records+r.unresolved_records!==r.total_records)fail();
+}
+async function lrFetchOverview(f,token,cutoff){
+ const {data,error}=await supabaseClient.rpc('leader_get_risk_overview_v1_session',{p_token:token,...f,p_subject_limit:10,p_student_limit:20});
+ if(error)throw error;if(!leaderRepeatedSessionValid(token))throw Error('STALE_SESSION');lrValidateOverview(data,f,cutoff);return data;
+}
+function lrRepeatedFilters(f,cutoff){return {...Object.fromEntries(['class_levels','rooms','learning_areas','subject_types','subject_ids'].map(k=>[k,f.p_filters[k]||[]])),academic_years:[f.p_year],terms:[cutoff]};}
 
-async function loadLeaderRiskKpis(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-  if(!token){
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-  }
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  const [
-    summaryRes,
-    urgentRes
-  ] = await Promise.all([
-
-    supabaseClient.rpc(
-      'leader_get_orms_summary_session',
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    ),
-
-    supabaseClient.rpc(
-      'leader_get_orms_urgent_kpi_session',
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    )
-
-  ]);
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(summaryRes.error){
-    throw summaryRes.error;
-  }
-
-  if(urgentRes.error){
-    throw urgentRes.error;
-  }
-
-
-  const summary =
-    summaryRes.data || {};
-
-  const urgent =
-    urgentRes.data || {};
+function loadLeaderRiskKpis(d){
+  const summary=d.summary,urgent=d.urgent_kpi;
+  document.getElementById('riskKpiReported').textContent=summary.reported_records.toLocaleString('th-TH');
   lrRiskState.summary=summary;
   lrRiskState.urgent=urgent;
 
@@ -10613,73 +10428,9 @@ lrRenderResolutionFlow(document.getElementById('lrOverviewFlow'), {
 
 }
 
-async function loadLeaderRiskClassRoomChart(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-  if(!token){
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-  }
-
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  /*
-   * ==========================================
-   * MODE
-   *
-   * ไม่มีชั้น + ไม่มีห้อง
-   *   → แสดง ม.1 - ม.6
-   *
-   * เลือกชั้น หรือ เลือกห้อง
-   *   → แสดงรายห้อง
-   * ==========================================
-   */
-
-  const roomMode =
-    payload.class_levels.length > 0 ||
-    payload.rooms.length > 0;
-
-
-  const rpcName =
-    roomMode
-      ? 'leader_get_orms_by_room_session'
-      : 'leader_get_orms_by_class_session';
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient.rpc(
-      rpcName,
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    );
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-    throw error;
-  }
-
-
-  const rows =
-    Array.isArray(data)
-      ? data
-      : [];
-
-
+function loadLeaderRiskClassRoomChart(d,f){
+ const roomMode=!!(f.p_filters.class_levels?.length||f.p_filters.rooms?.length);
+ const rows=roomMode?d.by_room:d.by_class;
   let chartRows = [];
 
 
@@ -10929,76 +10680,8 @@ chart.update();
 
 }
 
-async function loadLeaderRiskHeatmap(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-  if(!token){
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-  }
-
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  // ==========================================
-  // โหลดข้อมูลความเสี่ยง + โครงสร้างห้องจริง
-  // ตามปี / เทอม พร้อมกัน
-  // ==========================================
-
-  const [
-    riskRes,
-    structureRes
-  ] = await Promise.all([
-
-    supabaseClient.rpc(
-      'leader_get_orms_by_room_session',
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    ),
-
-    supabaseClient.rpc(
-      'leader_get_risk_room_structure_session',
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    )
-
-  ]);
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(riskRes.error){
-    throw riskRes.error;
-  }
-
-  if(structureRes.error){
-    throw structureRes.error;
-  }
-
-
-  const rows =
-    Array.isArray(riskRes.data)
-      ? riskRes.data
-      : [];
-
-
-  const roomStructure =
-    Array.isArray(structureRes.data)
-      ? structureRes.data
-      : [];
-
-
+function loadLeaderRiskHeatmap(d){
+ const rows=d.by_room,roomStructure=d.room_structure;
   const box =
     document.getElementById(
       'riskRoomHeatmap'
@@ -11357,56 +11040,8 @@ async function loadLeaderRiskHeatmap(){
 
 }
 
-async function loadLeaderRiskTopSubjects(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-
-  if(!token){
-
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-
-  }
-
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient.rpc(
-      'leader_get_orms_top_subjects_session',
-      {
-        p_token: token,
-        p_filters: payload,
-        p_limit: 10
-      }
-    );
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-    throw error;
-  }
-
-
-  const rows =
-    Array.isArray(data)
-      ? data
-      : [];
-
-
-
-
+function loadLeaderRiskTopSubjects(d){
+ const rows=d.top_subjects;
   const chart =
     Chart.getChart(
       'riskSubjectChart'
@@ -11485,53 +11120,8 @@ async function loadLeaderRiskTopSubjects(){
 
 }
 
-async function loadLeaderRiskLearningAreas(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-
-  if(!token){
-
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-
-  }
-
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient.rpc(
-      'leader_get_orms_by_learning_area_session',
-      {
-        p_token: token,
-        p_filters: payload
-      }
-    );
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-    throw error;
-  }
-
-
-  const rows =
-    Array.isArray(data)
-      ? data
-      : [];
-
-
+function loadLeaderRiskLearningAreas(d){
+ const rows=[...d.by_learning_area];
   rows.sort(
     (a, b) =>
       Number(
@@ -11610,56 +11200,8 @@ async function loadLeaderRiskLearningAreas(){
 
 }
 
-async function loadLeaderRiskUrgentStudents(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-
-  if(!token){
-
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-
-  }
-
-
-  const payload =
-    buildLeaderRiskPayload();
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient.rpc(
-      'leader_get_orms_top_students_session',
-      {
-        p_token: token,
-        p_filters: payload,
-        p_limit: 20
-      }
-    );
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-    throw error;
-  }
-
-
-  const rows =
-    Array.isArray(data)
-      ? data
-      : [];
-
-
-
-
+function loadLeaderRiskUrgentStudents(d,f,token){
+ const rows=d.top_students;
   const tbody =
     document.getElementById(
       'riskUrgentStudentsBody'
@@ -11818,7 +11360,7 @@ async function loadLeaderRiskUrgentStudents(){
           </td>
 
           <td>
-            ${payload.academic_years.length===3?'—':escapeHtmlText(roomLabel)}
+            ${escapeHtmlText(roomLabel)}
           </td>
 
           <td>
@@ -11858,73 +11400,13 @@ async function loadLeaderRiskUrgentStudents(){
       `;
 
     }).join('');
-  tbody.querySelectorAll('.risk-student-btn').forEach((btn,i)=>{btn.addEventListener('click',()=>{if(!lrRiskState.overviewReady||!leaderRepeatedSessionValid(token))return;showLeaderPage('risk-students');lsPrefillOverviewStudent(rows[i],lrRiskState.filters);});});
+  tbody.querySelectorAll('.risk-student-btn').forEach((btn,i)=>{btn.addEventListener('click',()=>{if(!lrRiskState.overviewReady||!leaderRepeatedSessionValid(token))return;showLeaderPage('risk-students');lsPrefillOverviewStudent(rows[i],lrRepeatedFilters(f,d.reference_term));});});
 
 
 }
 
-async function loadLeaderRiskTrend(){
-
-  const token =
-    String(
-      leaderSessionToken || ''
-    ).trim();
-
-
-  if(!token){
-
-    throw new Error(
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-    );
-
-  }
-
-
-  const currentPayload =
-    buildLeaderRiskPayload();
-
-
-  /*
-   * แนวโน้มย้อนหลัง:
-   * ไม่ล็อกปี/เทอมปัจจุบัน
-   *
-   * แต่ยังใช้ filter:
-   * ชั้น / ห้อง / กลุ่มสาระ / ประเภทวิชา / รายวิชา
-   */
-  const trendPayload = {
-    ...currentPayload,
-
-    academic_years: currentPayload.academic_years.length===3?currentPayload.academic_years:[],
-    terms: currentPayload.academic_years.length===3?currentPayload.terms:[]
-  };
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient.rpc(
-      'leader_get_orms_trend_session',
-      {
-        p_token: token,
-        p_filters: trendPayload
-      }
-    );
-
-
-  if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-    throw error;
-  }
-
-
-  const rows =
-    Array.isArray(data)
-      ? [...data]
-      : [];
-
-
+function loadLeaderRiskTrend(d){
+ const rows=[...d.trend];
   rows.sort(
     (a, b) => {
 
@@ -12119,326 +11601,61 @@ function watchLeaderRepeatedExpiry(token,generation){
 }
 // ===== END LEADER REPEATED RISK CONTROLLER =====
 
-async function loadLeaderRiskFilterOptions(){
-
-  if(
-    leaderRiskFilterOptionsLoaded
-  ){
-    return;
-  }
-
-  const statusText =
-    document.getElementById(
-      'riskLiveStatusText'
-    );
-
-  try{
-
-    if(statusText){
-      statusText.textContent =
-        'กำลังโหลดตัวเลือกจากฐานข้อมูล...';
-    }
-
-    const token =
-      String(
-        leaderSessionToken || ''
-      ).trim();
-
-    if(!token){
-      throw new Error(
-        'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่'
-      );
-    }
-
-
-    const {
-      data,
-      error
-    } =
-      await supabaseClient.rpc(
-        'leader_get_dashboard_checkbox_filter_options_session',
-        {
-          p_token: token
-        }
-      );
-
-
-    if(!leaderRepeatedSessionValid(token)) throw new Error('Session เปลี่ยนแปลง');
-
-  if(error){
-      throw error;
-    }
-
-
-    const res = data || {};
-    // Reuse the existing teaching V3 options cache for the latest reported year.
-    // A failure only disables the new option, not the existing single-year mode.
-    let referenceYear=null;
-    try{
-      const ref=await ltOptions(ltEmptyScope,token);
-      if(ref?.status==='ok'&&Number.isSafeInteger(ref.reference_year)&&ref.reference_year>=2502&&ref.reference_year<=2700&&ref.minimum_year===ref.reference_year-2)referenceYear=ref.reference_year;
-    }catch(e){console.warn('Leader overview 3-year reference:',e?.code||'UNAVAILABLE');}
-    if(!leaderRepeatedSessionValid(token))throw Error('Session changed');
-
-    leaderRiskFilterOptions = {
-      referenceYear,
-
-      years:
-        Array.isArray(res.years)
-          ? res.years
-          : [],
-
-      terms:
-        Array.isArray(res.terms)
-          ? res.terms
-          : [],
-
-      classLevels:
-        Array.isArray(
-          res.class_levels
-        )
-          ? res.class_levels
-          : [],
-
-      learningAreas:
-        Array.isArray(
-          res.learning_areas
-        )
-          ? res.learning_areas
-          : [],
-
-      subjectTypes:
-        Array.isArray(
-          res.subject_types
-        )
-          ? res.subject_types
-          : [],
-
-      roomsByClass:
-        Array.isArray(
-          res.rooms_by_class
-        )
-          ? res.rooms_by_class
-          : []
-    };
-
-
-    // =========================
-    // ปีการศึกษา
-    // =========================
-
-    const latestYear =
-      leaderRiskFilterOptions
-        .years.length
-        ? String(
-            leaderRiskFilterOptions
-              .years[0]
-          )
-        : '';
-
-
-    setRiskSelectOptions(
-      'riskYear',
-      [ ...(lrThreeYearRange().length===3?[{value:lrThreeYearValue,label:lrYearLabel(lrThreeYearRange())}]:[]),
-        ...leaderRiskFilterOptions.years ],
-      {
-        selectedValue:
-          latestYear
-      }
-    );
-
-
-    // =========================
-    // ภาคเรียน
-    // =========================
-
-    setRiskSelectOptions(
-      'riskTerm',
-      leaderRiskFilterOptions
-        .terms
-        .map(term => ({
-          value:
-            String(term),
-
-          label:
-            String(term)
-        })),
-      {
-        allLabel:
-          'ทุกภาคเรียน',
-
-        selectedValue:
-          leaderRiskFilterOptions
-            .terms.length
-            ? String(
-                leaderRiskFilterOptions
-                  .terms[0]
-              )
-            : ''
-      }
-    );
-
-
-    // =========================
-    // ระดับชั้น
-    // =========================
-
-    setRiskSelectOptions(
-      'riskClass',
-      leaderRiskFilterOptions
-        .classLevels,
-      {
-        allLabel:
-          'ทุกระดับชั้น'
-      }
-    );
-
-
-    // =========================
-    // กลุ่มสาระ
-    // =========================
-
-    setRiskSelectOptions(
-      'riskLearningArea',
-      leaderRiskFilterOptions
-        .learningAreas,
-      {
-        allLabel:
-          'ทุกกลุ่มสาระ'
-      }
-    );
-
-
-    // =========================
-    // ประเภทวิชา
-    // =========================
-
-    setRiskSelectOptions(
-      'riskSubjectType',
-      leaderRiskFilterOptions
-        .subjectTypes,
-      {
-        allLabel:
-          'ทุกประเภทวิชา'
-      }
-    );
-
-
-    // =========================
-    // ห้องเรียน
-    // =========================
-
-    renderLeaderRiskRoomOptions();
-
-
-    if(!lrThreeYearRange().length){
-      const opt=document.createElement('option');opt.value=lrThreeYearValue;opt.textContent='รวม 3 ปีล่าสุด (ยังไม่พร้อม)';opt.disabled=true;
-      document.getElementById('riskYear').appendChild(opt);
-    }
-    leaderRiskFilterOptionsLoaded = true;
-    updateLeaderRiskFilterSummary();
-
-
-    if(statusText){
-      statusText.textContent =
-        'โหลดตัวเลือกจากฐานข้อมูลเรียบร้อยแล้ว';
-    }
-
-
-  }catch(error){
-
-    console.error(
-      'loadLeaderRiskFilterOptions ERROR:',
-      error
-    );
-
-    if(statusText){
-      statusText.textContent =
-        `โหลดตัวเลือกไม่สำเร็จ: ${
-          error?.message ||
-          error
-        }`;
-    }
-
-  }
+async function lrEnsureStudentRooms(){
+ if(lrStudentRoomLoaded)return true;if(lrStudentRoomPromise)return lrStudentRoomPromise;
+ const token=String(leaderSessionToken||'').trim(),gen=ltSessionGeneration;
+ const task=(async()=>{const {data,error}=await supabaseClient.rpc('leader_get_dashboard_checkbox_filter_options_session',{p_token:token});if(error)throw error;if(gen!==ltSessionGeneration||!leaderRepeatedSessionValid(token))return false;if(!Array.isArray(data?.rooms_by_class))throw Error('INVALID_STUDENT_ROOMS');leaderRiskFilterOptions={roomsByClass:data.rooms_by_class};lrStudentRoomLoaded=true;return true;})();
+ lrStudentRoomPromise=task;try{return await task;}finally{if(lrStudentRoomPromise===task)lrStudentRoomPromise=null;}
 }
-
-
-
-// เปลี่ยนชั้น → โหลดห้องเฉพาะชั้นนั้น
-document
-  .getElementById('riskClass')
-  ?.addEventListener(
-    'change',
-    () => {
-
-      renderLeaderRiskRoomOptions();
-      updateLeaderRiskFilterSummary();
-
-    }
-  );
-
-
-// Selecting the new mode defaults to both terms. Subsequent term changes remain independent.
-document.getElementById('riskYear')?.addEventListener('change',()=>{
-  if(document.getElementById('riskYear').value===lrThreeYearValue){document.getElementById('riskTerm').value='';updateLeaderRiskFilterSummary();}
-});
-
-// Filter อื่น ๆ เปลี่ยน → อัปเดตข้อความสรุป
-[
-  'riskYear',
-  'riskTerm',
-  'riskRoom',
-  'riskLearningArea',
-  'riskSubjectType'
-].forEach(id => {
-
-  document
-    .getElementById(id)
-    ?.addEventListener(
-      'change',
-      updateLeaderRiskFilterSummary
-    );
-
-});
-
-[
-  'riskYear',
-  'riskTerm',
-  'riskRoom',
-  'riskLearningArea',
-  'riskSubjectType'
-].forEach(id => {
-
-  document
-    .getElementById(id)
-    ?.addEventListener(
-      'change',
-      updateLeaderRiskFilterSummary
-    );
-
-});
-
-
-// ================================================
-// ทดสอบ Payload ของหน้า Risk
-// ================================================
+function lrFillReferenceTerms(d,y,selected){const terms=d.reference_periods.filter(p=>p.academic_year===Number(y)).map(p=>p.term).sort((a,b)=>b-a);setRiskSelectOptions('riskTerm',terms,{allLabel:`ถึงภาคล่าสุด (${terms[0]||'—'})`,selectedValue:String(selected||'')});}
+function lrFillTeachingTerms(d,y,selected=''){setRiskSelectOptions('riskTeachingTerm',[...new Set(d.periods.filter(p=>!y||p.academic_year===Number(y)).map(p=>p.term))].sort((a,b)=>a-b),{allLabel:'ทุกภาคที่สอน',selectedValue:String(selected||'')});}
+function lrFillOverviewOptions(d,f=null){
+ lrOverviewOptions=d;
+ lrNode('riskMode').value=f?.p_count_mode||d.count_mode;
+ const y=f?.p_year||d.reference_year,t=f?f.p_term:d.selected_term;
+ setRiskSelectOptions('riskYear',d.reference_years,{selectedValue:String(y)});lrFillReferenceTerms(d,y,t);
+ setRiskSelectOptions('riskTeachingYear',[...new Set(d.periods.map(p=>p.academic_year))],{allLabel:'ทุกปีที่สอนในขอบเขต',selectedValue:String(f?.p_teaching_year||'')});lrFillTeachingTerms(d,lrNode('riskTeachingYear').value,f?.p_teaching_term);
+ setRiskSelectOptions('riskClass',d.class_levels,{allLabel:'ทุกระดับชั้น',selectedValue:f?.p_filters?.class_levels?.[0]||''});
+ renderLeaderRiskRoomOptions();lrNode('riskRoom').value=f?.p_filters?.rooms?.[0]||'';
+ setRiskSelectOptions('riskLearningArea',d.learning_areas,{allLabel:'ทุกกลุ่มสาระ',selectedValue:f?.p_filters?.learning_areas?.[0]||''});
+ setRiskSelectOptions('riskSubjectType',d.subject_types,{allLabel:'ทุกประเภทวิชา',selectedValue:f?.p_filters?.subject_types?.[0]||''});
+ updateLeaderRiskFilterSummary();
+}
+async function loadLeaderRiskFilterOptions(){
+ if(leaderRiskFilterOptionsLoaded)return;
+ const token=String(leaderSessionToken||'').trim(),gen=ltSessionGeneration;
+ try{lrStatus('กำลังโหลดตัวเลือก…');const d=await ltOptions(ltEmptyScope,token);if(gen!==ltSessionGeneration||!leaderRepeatedSessionValid(token))return;lrFillOverviewOptions(d);leaderRiskFilterOptionsLoaded=true;lrStatus('ตัวเลือกพร้อมใช้งาน');}
+ catch(e){if(gen===ltSessionGeneration&&leaderRepeatedSessionValid(token)){lrStatus('โหลดตัวเลือกไม่สำเร็จ กรุณาลองใหม่','error');console.warn('Overview options:',e?.code||e?.message);}}
+}
+async function lrChangeOverviewReference(change){
+ if(lrRiskState.busy||!lrOverviewOptions)return;
+ const token=String(leaderSessionToken||'').trim(),gen=ltSessionGeneration,old=lrOverviewOptions;
+ if(change==='riskYear')lrFillReferenceTerms(old,lrNode('riskYear').value,null);
+ const a=ltBaseScope(lrOverviewScope());lrSetBusy(true);
+ try{const d=await ltOptions(a,token);if(gen!==ltSessionGeneration||!leaderRepeatedSessionValid(token))return;lrFillOverviewOptions(d);lrStatus('ตัวเลือกพร้อมใช้งาน');}
+ catch(e){if(gen===ltSessionGeneration&&leaderRepeatedSessionValid(token)){lrFillOverviewOptions(old);lrStatus('โหลดตัวเลือกไม่สำเร็จ คืนค่าขอบเขตก่อนหน้า','error');console.warn('Overview options:',e?.code||e?.message);}}
+ finally{if(gen===ltSessionGeneration)lrSetBusy(false);}
+}
+for(const id of ['riskMode','riskYear','riskTerm'])lrNode(id).addEventListener('change',()=>lrChangeOverviewReference(id));
+lrNode('riskClass').addEventListener('change',()=>{renderLeaderRiskRoomOptions();updateLeaderRiskFilterSummary();});
+lrNode('riskTeachingYear').addEventListener('change',()=>{if(lrOverviewOptions)lrFillTeachingTerms(lrOverviewOptions,lrNode('riskTeachingYear').value);updateLeaderRiskFilterSummary();});
+for(const id of ['riskTeachingTerm','riskRoom','riskLearningArea','riskSubjectType'])lrNode(id).addEventListener('change',updateLeaderRiskFilterSummary);
 
 // Shared risk filters and limited previews. No new/unverified RPCs are called.
 const lrRiskPages = new Set(['risk-analytics','risk-students','risk-teachers','risk-subjects']);
-const lrFilterIds=['riskYear','riskTerm','riskClass','riskRoom','riskLearningArea','riskSubjectType'];
+const lrFilterIds=['riskMode','riskYear','riskTerm','riskTeachingYear','riskTeachingTerm','riskClass','riskRoom','riskLearningArea','riskSubjectType'];
 const lrRiskState={page:'dashboard',filters:null,cache:{},summary:null,urgent:null,overviewReady:false,busy:false,generation:0,optionsPromise:null,expiryTimer:null};
 function lrStatus(text,kind='') {const node=lrNode('riskLiveStatusText');node.textContent=text;node.className='lr-status'+(kind?' lr-'+kind:'');}
-function lrScope(f){return f?`${lrYearLabel(f.academic_years)} · ภาคเรียน ${f.terms.length===2?'ทั้งหมด':f.terms.join(', ')||'ทั้งหมด'} · ${f.class_levels.join(', ')||'ทุกระดับชั้น'} · ${f.rooms.join(', ')||'ทุกห้อง'} · ${f.learning_areas.join(', ')||'ทุกกลุ่มสาระ'} · ${f.subject_types.join(', ')||'ทุกประเภท'}`:'ยังไม่ได้ประมวลผล';}
-function lrSetFilterControls(f){if(!f)return;const keys=['academic_years','terms','class_levels','rooms','learning_areas','subject_types'];lrFilterIds.forEach((id,i)=>{if(i===3)renderLeaderRiskRoomOptions();const n=lrNode(id);if(n)n.value=i===0&&f.academic_years.length===3?lrThreeYearValue:i===1&&f.terms.length===2?'':String(f[keys[i]]?.[0]??'');});updateLeaderRiskFilterSummary();}
-function lrSetBusy(b){lrRiskState.busy=b;['lrRiskFilterOpen','lrProcessCurrent','riskProcessBtn',...lrFilterIds].forEach(id=>{const n=lrNode(id);if(n)n.disabled=b;});}
-function lrHideOverview(){lrRiskState.overviewReady=false;lrRiskState.summary=null;lrRiskState.urgent=null;lrNode('lrOverviewResults').hidden=true;lrNode('lrOverviewEmpty').hidden=false;lrText('lrOverviewEmpty','เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง');resetLeaderRepeated();destroyLeaderRiskMockCharts();['riskUrgentStudentsBody','riskRoomHeatmap'].forEach(id=>lrNode(id)?.replaceChildren());['riskKpiStudents','riskKpiRecords','riskKpiGrade0','riskKpiGradeR','riskKpiGradeMs','riskKpiGradeMp','riskKpi3Plus','riskResolutionRate','riskResolvedRecords','riskPendingRecords','riskUnresolvedRecords'].forEach(id=>lrText(id,'—'));lrResetResolutionFlow(lrNode('lrOverviewFlow'));lrText('lrRealInsights','รอข้อมูลสรุปจากการประมวลผล');}
+function lrScope(f){if(!f)return 'ยังไม่ได้ประมวลผล';const a=f.p_filters;return `อ้างอิง ${f.p_year}/${f.p_term||lrRiskState.appliedOptions?.reference_term||'ล่าสุด'} · ${lrOverviewModeLabels[f.p_count_mode]} · ปีที่สอน ${f.p_teaching_year||'ทั้งหมด'} · ภาคที่สอน ${f.p_teaching_term||'ทั้งหมด'} · ${a.class_levels?.join(', ')||'ทุกระดับชั้น'} · ${a.rooms?.join(', ')||'ทุกห้อง'} · ${a.learning_areas?.join(', ')||'ทุกกลุ่มสาระ'} · ${a.subject_types?.join(', ')||'ทุกประเภท'}`;}
+function lrSetFilterControls(f){if(f&&lrRiskState.appliedOptions)lrFillOverviewOptions(lrRiskState.appliedOptions,f);}
+function lrSetBusy(b){lrRiskState.busy=b;['lrRiskFilterOpen','lrProcessCurrent','riskProcessBtn','lrCloseFilters',...lrFilterIds].forEach(id=>{const n=lrNode(id);if(n)n.disabled=b;});}
+function lrHideOverview(){lrRiskState.overviewReady=false;lrRiskState.summary=null;lrRiskState.urgent=null;lrNode('lrOverviewResults').hidden=true;lrNode('lrOverviewEmpty').hidden=false;lrText('lrOverviewEmpty','เลือกข้อมูลแล้วกดประมวลผลเพื่อแสดงภาพรวมจริง');resetLeaderRepeated();destroyLeaderRiskMockCharts();['riskUrgentStudentsBody','riskRoomHeatmap'].forEach(id=>lrNode(id)?.replaceChildren());['riskKpiReported','riskKpiStudents','riskKpiRecords','riskKpiGrade0','riskKpiGradeR','riskKpiGradeMs','riskKpiGradeMp','riskKpi3Plus','riskResolutionRate','riskResolvedRecords','riskPendingRecords','riskUnresolvedRecords'].forEach(id=>lrText(id,'—'));lrResetResolutionFlow(lrNode('lrOverviewFlow'));lrText('lrRealInsights','รอข้อมูลสรุปจากการประมวลผล');}
 function lrClearResults(){lrRiskState.cache={};lrHideOverview();}
-function lrResetRiskSession(){lrRiskState.generation++;clearTimeout(lrRiskState.expiryTimer);lrRiskState.expiryTimer=null;lrRiskState.filters=null;lrRiskState.optionsPromise=null;leaderRiskFilterOptionsLoaded=false;lrCloseRiskFilters(false);lrClearResults();lrResetOwnFilters();qrgenClearAll();lrText('lrAppliedFilterText','ยังไม่ได้ประมวลผล');lrSetBusy(false);}
+function lrResetRiskSession(){lrRiskState.generation++;clearTimeout(lrRiskState.expiryTimer);lrRiskState.expiryTimer=null;lrRiskState.filters=null;lrRiskState.optionsPromise=null;leaderRiskFilterOptionsLoaded=false;lrOverviewOptions=null;lrRiskState.appliedOptions=null;lrStudentRoomPromise=null;lrStudentRoomLoaded=false;leaderRiskFilterOptions={roomsByClass:[]};lrCloseRiskFilters(false);lrClearResults();lrResetOwnFilters();qrgenClearAll();lrText('lrAppliedFilterText','ยังไม่ได้ประมวลผล');lrSetBusy(false);}
 function lrWatchRiskSession(token){clearTimeout(lrRiskState.expiryTimer);if(!leaderSessionExpiresAt)return;const gen=lrRiskState.generation;const check=()=>{if(gen!==lrRiskState.generation)return;if(!leaderRepeatedSessionValid(token)){lrResetRiskSession();lrStatus('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่','error');return;}lrRiskState.expiryTimer=setTimeout(check,Math.max(1,Math.min(Date.parse(leaderSessionExpiresAt)-Date.now(),2147483647)));};check();}
 async function lrEnsureRiskOptions(){if(leaderRiskFilterOptionsLoaded)return true;if(lrRiskState.optionsPromise)return lrRiskState.optionsPromise;const token=String(leaderSessionToken||'').trim();const task=(async()=>{await loadLeaderRiskFilterOptions();return leaderRepeatedSessionValid(token)&&leaderRiskFilterOptionsLoaded;})();lrRiskState.optionsPromise=task;try{return await task;}finally{if(lrRiskState.optionsPromise===task)lrRiskState.optionsPromise=null;}}
 async function lrOpenRiskFilters(){if(lrRiskState.busy)return;const token=String(leaderSessionToken||'').trim();if(!leaderRepeatedSessionValid(token)){lrStatus('Session หมดอายุ','error');return;}if(!await lrEnsureRiskOptions()||!leaderRepeatedSessionValid(token)||lrRiskState.page!=='risk-analytics')return;if(lrRiskState.filters)lrSetFilterControls(lrRiskState.filters);const overlay=lrNode('lrRiskFilterOverlay');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('filter-modal-open');lrNode('lrCloseFilters').focus();}
-function lrCloseRiskFilters(restore=true){const overlay=lrNode('lrRiskFilterOverlay');if(restore&&lrRiskState.filters)lrSetFilterControls(lrRiskState.filters);if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('filter-modal-open');if(restore)lrNode('lrRiskFilterOpen').focus();}}
+function lrCloseRiskFilters(restore=true){if(restore&&lrRiskState.busy)return;const overlay=lrNode('lrRiskFilterOverlay');if(restore&&lrRiskState.filters)lrSetFilterControls(lrRiskState.filters);if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('filter-modal-open');if(restore)lrNode('lrRiskFilterOpen').focus();}}
 function lrTd(tr,value){const td=tr.insertCell();td.textContent=String(value??'—');return td;}
 function lrRenderInsights(){const s=lrRiskState.summary,r=leaderRepeatedState.data;if(!s)return;const box=lrNode('lrRealInsights');box.replaceChildren();const add=t=>{const p=document.createElement('p');p.textContent=t;box.append(p);};add(`พบ ${lrFmt(s.total_risk_records)} รายการ จากนักเรียนไม่ซ้ำ ${lrFmt(s.total_risk_students)} คน ในขอบเขตที่เลือก`);add(`แก้สำเร็จ ${lrFmt(s.resolved_records)} รายการ · รออนุมัติ ${lrFmt(s.pending_records)} · ยังไม่แก้ ${lrFmt(s.unresolved_records)}`);if(r?.status==='ok')add(`นักเรียนเสี่ยงต่อเนื่อง ${lrFmt(r.kpi.total_repeated_students)} คน ภาคเรียนอ้างอิง ${r.reference_period.label} (แยก ม.ต้น / ม.ปลาย)`);}
 async function lrProcessRisk(fromDialog=false){
@@ -12450,19 +11667,20 @@ async function lrProcessRisk(fromDialog=false){
  try{
   if(!await lrEnsureRiskOptions()||!current()||lrRiskState.page!=='risk-analytics')return;
   const f=deepClone(fromDialog||!lrRiskState.filters?buildLeaderRiskPayload():lrRiskState.filters);
-  lrRiskState.filters=f;lrSetFilterControls(f);lrCloseRiskFilters(false);lrText('lrAppliedFilterText',lrScope(f));
+  if(fromDialog||!lrRiskState.filters)lrRiskState.appliedOptions=lrOverviewOptions;lrRiskState.filters=f;lrSetFilterControls(f);lrCloseRiskFilters(false);lrText('lrAppliedFilterText',lrScope(f));
   lrWatchRiskSession(token);lrStatus('กำลังประมวลผลข้อมูล…');lrHideOverview();
   const repeatGen=leaderRepeatedState.generation;lrNode('lrOverviewEmpty').textContent='กำลังประมวลผลภาพรวม…';initLeaderRiskMockCharts();
-  for(const load of [loadLeaderRiskKpis,loadLeaderRiskClassRoomChart,loadLeaderRiskHeatmap,loadLeaderRiskTopSubjects,loadLeaderRiskLearningAreas,loadLeaderRiskUrgentStudents,loadLeaderRiskTrend]){if(!current())return;await load();}
-  if(!current())return;await loadLeaderRepeated(f,token,repeatGen);if(!current())return;
-  lrRiskState.overviewReady=true;lrNode('lrThreeYearNote').hidden=f.academic_years.length!==3;lrNode('lrOverviewResults').hidden=false;lrNode('lrOverviewEmpty').hidden=true;lrRenderInsights();
+  const d=await lrFetchOverview(f,token,lrRiskState.appliedOptions.reference_term);if(!current())return;
+  for(const render of [loadLeaderRiskKpis,loadLeaderRiskClassRoomChart,loadLeaderRiskHeatmap,loadLeaderRiskTopSubjects,loadLeaderRiskLearningAreas,loadLeaderRiskUrgentStudents,loadLeaderRiskTrend])render(d,f,token);
+  if(!current())return;await loadLeaderRepeated(lrRepeatedFilters(f,d.reference_term),token,repeatGen);if(!current())return;
+  lrRiskState.overviewReady=true;lrNode('lrThreeYearNote').hidden=false;lrText('lrThreeYearNote',f.p_count_mode==='history'?'ประวัติการสอนย้อนหลัง 3 ปี: ชั้น/ห้องขณะเรียนจริง นักเรียนคนเดียวอาจปรากฏหลายห้อง · Repeated Risk เป็นกลุ่มอ้างอิงแยกต่างหาก':'ชั้น/ห้องในภาพรวมอ้างอิงกลุ่มนักเรียน ณ รอบที่เลือก · แนวโน้มใช้ปี/ภาคที่สอนจริง · Repeated Risk ใช้กติกาความเสี่ยงต่อเนื่องแยกต่างหาก');lrNode('lrOverviewResults').hidden=false;lrNode('lrOverviewEmpty').hidden=true;lrRenderInsights();
   requestAnimationFrame(()=>{if(lrRiskState.page==='risk-analytics')leaderRiskMockCharts.forEach(c=>{try{c.resize();}catch(e){}});});
   lrStatus(leaderRepeatedState.data?'ประมวลผลภาพรวมเรียบร้อย':'ภาพรวมพร้อมใช้งาน แต่ Repeated Risk ยังไม่สำเร็จ','success');
- }catch(e){if(current()){lrHideOverview();lrStatus('ประมวลผลไม่สำเร็จ กรุณาลองใหม่','error');console.warn('Leader Risk:',e?.code||'NETWORK_OR_VALIDATION_ERROR');}}
+ }catch(e){if(current()){lrHideOverview();lrStatus('ประมวลผลไม่สำเร็จ กรุณาลองใหม่','error');console.warn('Leader Risk:',e?.code||e?.message||'NETWORK_OR_VALIDATION_ERROR');}}
  finally{if(gen===lrRiskState.generation)lrSetBusy(false);}
 }
 function lrOnPage(page){
- if(lm('Dialog').open)lmClose(false);lrRiskState.page=page;lrCloseRiskFilters(true);
+ if(lm('Dialog').open)lmClose(false);lrRiskState.page=page;lrCloseRiskFilters(!lrRiskState.busy);
  lrNode('lrSharedRiskBar').hidden=page!=='risk-analytics';
  lrNode('lrRiskParent').classList.toggle('lr-current',lrRiskPages.has(page));
  if(lrRiskPages.has(page))lrSetNavGroup('lrRiskMenu','lrRiskParent',true);
@@ -12691,7 +11909,7 @@ function lsFillTerms(){const current=lsField('cohort').value==='current',y=lsFie
 function lsFillOptions(){const current=lsField('cohort').value==='current';const years=current?[lsCurrentReference().year]:Array.from(new Set(lsState.options.periods.map(p=>p.academic_year)));lsOption('year',years,'ทุกปีการศึกษา');lsFillTerms();lsOption('class',Object.keys(lsAllowed),'ทุกระดับชั้น');lsFillRooms();lsRefreshControls();}
 function lsPrefillOverviewStudent(row,f){lsState.prefill={code:String(row?.student_code||''),year:f?.academic_years?.length===1?String(f.academic_years[0]):'',term:f?.terms?.length===1?String(f.terms[0]):''};if(lsState.options)lsApplyPrefill();}
 function lsApplyPrefill(){const p=lsState.prefill;if(!p)return;lsState.prefill=null;lsInvalidate();lsField('cohort').value='historical';lsFillOptions();if(p.year&&Array.from(lsField('year').options).some(o=>o.value===p.year))lsField('year').value=p.year;lsFillTerms();if(p.term&&Array.from(lsField('term').options).some(o=>o.value===p.term))lsField('term').value=p.term;lsField('class').value='';lsFillRooms();lsField('room').value='';lsField('status').value='';lrNode('lrSearch_students').value=p.code;lsHint();lsStatus('รับรหัสนักเรียนจากภาพรวมแล้ว · ตรวจภาคอ้างอิงแล้วกดแสดงข้อมูล');}
-async function lsLoadOptions(force=false){const token=lsToken(),sg=lsState.sessionGeneration;if(!lsValid(token)){lsStatus('Session ไม่พร้อม กรุณาเข้าสู่ระบบใหม่','error');return false;}if(lsState.options&&!force){lsApplyPrefill();lsRefreshControls();return true;}if(lsState.optionPromise)return lsState.optionPromise;if(force){lsState.options=null;lsRefreshControls();}lsStatus('กำลังโหลดตัวเลือก…');const task=(async()=>{try{if(!await lrEnsureRiskOptions()||sg!==lsState.sessionGeneration||!lsValid(token))return false;const {data,error}=await supabaseClient.rpc('leader_get_student_risk_periods_session',{p_token:token});if(sg!==lsState.sessionGeneration||!lsValid(token))return false;if(error)throw error;if(!data||!Array.isArray(data.periods)||!Array.isArray(data.current_rooms)||!data.periods.every(p=>Number.isSafeInteger(p.academic_year)&&p.academic_year>=2500&&p.academic_year<=2700&&[1,2].includes(p.term))||!data.current_rooms.every(r=>/^[1-9][0-9]{0,2}$/.test(String(r))))throw Error('INVALID_OPTIONS');const unique=new Set(data.periods.map(p=>`${p.academic_year}/${p.term}`));if(unique.size!==data.periods.length)throw Error('INVALID_OPTIONS');data.periods.sort((a,b)=>b.academic_year-a.academic_year||b.term-a.term);lsState.options=data;lsFillOptions();lsWatchSession(token);lsStatus('ตัวเลือกพร้อมใช้งาน · กดแสดงข้อมูล');lsApplyPrefill();return true;}catch(e){if(sg===lsState.sessionGeneration&&lsValid(token)){lsState.options=null;lsClearResults();lsStatus('โหลดตัวเลือกไม่สำเร็จ · ตรวจ RPC รอบอ้างอิงหรือกดโหลดตัวเลือกใหม่','error');console.warn('Student options:',e?.code||'VALIDATION_OR_NETWORK');}return false;}finally{if(sg===lsState.sessionGeneration)lsRefreshControls();}})();lsState.optionPromise=task;try{return await task;}finally{if(lsState.optionPromise===task)lsState.optionPromise=null;}}
+async function lsLoadOptions(force=false){const token=lsToken(),sg=lsState.sessionGeneration;if(!lsValid(token)){lsStatus('Session ไม่พร้อม กรุณาเข้าสู่ระบบใหม่','error');return false;}if(lsState.options&&!force){lsApplyPrefill();lsRefreshControls();return true;}if(lsState.optionPromise)return lsState.optionPromise;if(force){lsState.options=null;lsRefreshControls();}lsStatus('กำลังโหลดตัวเลือก…');const task=(async()=>{try{if(!await lrEnsureStudentRooms()||sg!==lsState.sessionGeneration||!lsValid(token))return false;const {data,error}=await supabaseClient.rpc('leader_get_student_risk_periods_session',{p_token:token});if(sg!==lsState.sessionGeneration||!lsValid(token))return false;if(error)throw error;if(!data||!Array.isArray(data.periods)||!Array.isArray(data.current_rooms)||!data.periods.every(p=>Number.isSafeInteger(p.academic_year)&&p.academic_year>=2500&&p.academic_year<=2700&&[1,2].includes(p.term))||!data.current_rooms.every(r=>/^[1-9][0-9]{0,2}$/.test(String(r))))throw Error('INVALID_OPTIONS');const unique=new Set(data.periods.map(p=>`${p.academic_year}/${p.term}`));if(unique.size!==data.periods.length)throw Error('INVALID_OPTIONS');data.periods.sort((a,b)=>b.academic_year-a.academic_year||b.term-a.term);lsState.options=data;lsFillOptions();lsWatchSession(token);lsStatus('ตัวเลือกพร้อมใช้งาน · กดแสดงข้อมูล');lsApplyPrefill();return true;}catch(e){if(sg===lsState.sessionGeneration&&lsValid(token)){lsState.options=null;lsClearResults();lsStatus('โหลดตัวเลือกไม่สำเร็จ · ตรวจ RPC รอบอ้างอิงหรือกดโหลดตัวเลือกใหม่','error');console.warn('Student options:',e?.code||'VALIDATION_OR_NETWORK');}return false;}finally{if(sg===lsState.sessionGeneration)lsRefreshControls();}})();lsState.optionPromise=task;try{return await task;}finally{if(lsState.optionPromise===task)lsState.optionPromise=null;}}
 function lsBuildFilters(){const r=lsResolveReference();return {p_year:r.year,p_term:r.term,p_cohort_mode:lsField('cohort').value,p_mode:lsField('mode').value,p_class:lsField('class').value||null,p_room:lsField('room').value||null,p_search:lrNode('lrSearch_students').value.trim(),p_status:lsField('status').value||'all',p_sort:lsField('sort').value,p_order:lsField('order').value,p_page_size:25};}
 function lsCheckScope(d,f){if(!d||d.reference_period?.academic_year!==f.p_year||d.reference_period?.term!==f.p_term||d.reference_period?.label!==`${f.p_year}/${f.p_term}`||d.cohort_mode!==f.p_cohort_mode||d.mode!==f.p_mode)throw Error('INVALID_SCOPE');}
 function lsCheckCounts(k,keys){if(!k||!keys.every(key=>lsSafeCount(k[key]))||k.grade_0+k.grade_r+k.grade_ms+k.grade_mp!==k.total_risk_records||k.resolved_records+k.pending_records+k.unresolved_records!==k.total_risk_records||k.pending_records+k.unresolved_records!==k.outstanding_records||k.reference_risk_records>k.total_risk_records)throw Error('INVALID_COUNTS');}
