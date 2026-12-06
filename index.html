@@ -3911,16 +3911,16 @@ body.filter-modal-open{
 
 .risk-kpi-grid{
   display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-columns:repeat(15,minmax(0,1fr));
   gap:12px;
 }
 
-/* แถวที่ 1 = 3 อัน */
+/* แถวที่ 1 = 3 KPI */
 .risk-kpi-grid > .risk-kpi-card:nth-child(-n+3){
-  grid-column:span 4;
+  grid-column:span 5;
 }
 
-/* แถวที่ 2 = 4 อัน */
+/* แถวที่ 2 = 5 KPI (0 / ร / มส / มผ / มีปัญหา ≥ 3 วิชา) */
 .risk-kpi-grid > .risk-kpi-card:nth-child(n+4){
   grid-column:span 3;
 }
@@ -4110,11 +4110,11 @@ body.filter-modal-open{
 .risk-insight b{ display:block; margin-bottom:3px; color:#17263c; font-size:12px; }
 .risk-insight span{ color:#64748b; font-size:10px; line-height:1.55; }
 
-@media (max-width:1300px){
+@media (max-width:1100px){
   .risk-kpi-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .risk-kpi-grid > .risk-kpi-card{
-  grid-column:auto;
+  .risk-kpi-grid > .risk-kpi-card:nth-child(n){ grid-column:auto; }
 }
+@media (max-width:1300px){
   .risk-filter-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .risk-filter-btn{ width:100%; }
   .risk-insight-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
